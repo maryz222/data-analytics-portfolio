@@ -1,4 +1,4 @@
-Mary Zou | Data Analytics Portfolio
+
 I use SQL to analyze customer behavior and business performance. I’m interested in analytics at the intersection of technology, finance, and business operations.
 Featured project · Ecommerce funnel analysis
 Where do shoppers drop off in the Google Merchandise Store?
