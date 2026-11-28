@@ -1,0 +1,16 @@
+strategy,cost_bps,post_publication_net_sharpe,post_publication_net_return_annual
+Best in discovery window,0.0000,0.2730,0.0517
+Best in discovery window,5.0000,0.2403,0.0455
+Best in discovery window,10.0000,0.2076,0.0393
+Best in discovery window,25.0000,0.1096,0.0208
+Best in discovery window,50.0000,-0.0535,-0.0101
+Pre-specified,0.0000,0.2346,0.0433
+Pre-specified,5.0000,0.1893,0.0349
+Pre-specified,10.0000,0.1439,0.0265
+Pre-specified,25.0000,0.0077,0.0014
+Pre-specified,50.0000,-0.2194,-0.0404
+Walk-forward selection,0.0000,0.2478,0.0457
+Walk-forward selection,5.0000,0.2149,0.0397
+Walk-forward selection,10.0000,0.1819,0.0336
+Walk-forward selection,25.0000,0.0832,0.0154
+Walk-forward selection,50.0000,-0.0812,-0.0150

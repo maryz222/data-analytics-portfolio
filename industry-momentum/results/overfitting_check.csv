@@ -1,0 +1,2 @@
+selected_spec,variants_tried,discovery_net_sharpe,probabilistic_sharpe,expected_max_sharpe_if_no_skill,deflated_sharpe,crsp_vintage
+"J=12, skip=0, top/bottom 20%",30,0.8284,1.0000,0.4632,0.9726,202609
