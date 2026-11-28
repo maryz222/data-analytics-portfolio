@@ -1,0 +1,4 @@
+ticker,fiscal_year,metric,scenario,reported_usd_m,adjustment_usd_m,scenario_usd_m,reported_margin_pct,scenario_margin_pct
+ADBE,2024,operating_income_usd_m,Reverse Figma termination expense,6741,1000,7741,31.3462,35.9963
+ADBE,2024,operating_cash_flow_usd_m,Reverse Figma termination payment,8056,1000,9056,37.4611,42.1111
+ADSK,2026,operating_cash_flow_usd_m,Hold deferred revenue contribution at FY2025 level,2452,-689,1763,34.0272,24.4657
