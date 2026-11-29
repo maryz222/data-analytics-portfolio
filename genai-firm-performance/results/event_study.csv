@@ -1,0 +1,27 @@
+outcome,measure,year,coef,se,p
+roa,chatterji,2018,0.6026,0.3744,0.1076
+roa,chatterji,2019,0.3526,0.3450,0.3068
+roa,chatterji,2020,1.5801,0.3401,0.0000
+roa,chatterji,2021,1.2520,0.2874,0.0000
+roa,chatterji,2023,-0.0035,0.2839,0.9902
+roa,chatterji,2024,0.7521,0.3126,0.0162
+roa,chatterji,pre-trend F,8.5042,,0.0000
+roa,eloundou,2018,0.1207,0.0716,0.0919
+roa,eloundou,2019,0.0696,0.0669,0.2983
+roa,eloundou,2020,0.3532,0.0617,0.0000
+roa,eloundou,2021,0.2572,0.0523,0.0000
+roa,eloundou,2023,-0.0218,0.0506,0.6659
+roa,eloundou,2024,0.1180,0.0559,0.0350
+roa,eloundou,pre-trend F,11.7160,,0.0000
+revenue_growth,chatterji,2019,2.3623,0.9296,0.0111
+revenue_growth,chatterji,2020,3.5305,0.9350,0.0002
+revenue_growth,chatterji,2021,0.1609,1.0452,0.8777
+revenue_growth,chatterji,2023,0.1413,0.8929,0.8743
+revenue_growth,chatterji,2024,0.0347,0.8816,0.9686
+revenue_growth,chatterji,pre-trend F,6.4296,,0.0002
+revenue_growth,eloundou,2019,0.9298,0.1824,0.0000
+revenue_growth,eloundou,2020,1.2731,0.1888,0.0000
+revenue_growth,eloundou,2021,0.2683,0.2227,0.2283
+revenue_growth,eloundou,2023,0.4418,0.1821,0.0153
+revenue_growth,eloundou,2024,0.3612,0.1841,0.0499
+revenue_growth,eloundou,pre-trend F,18.2825,,0.0000

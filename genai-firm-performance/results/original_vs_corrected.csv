@@ -1,0 +1,9 @@
+specification,outcome,original_coef,original_se,original_firms,corrected_coef,corrected_se,corrected_firms
+Firm + year FE,roa,-0.2291,0.2018,3962.0000,-0.3968,0.2169,4285.0000
+Firm + year FE,revenue_growth,-0.7302,0.5228,3708.0000,-1.3241,0.5574,4003.0000
++ log assets,roa,-0.3944,0.1973,3962.0000,-0.5781,0.2035,4285.0000
++ log assets,revenue_growth,-0.7502,0.5409,3708.0000,-1.2809,0.5682,4003.0000
+Firm + industry-by-year FE,roa,-0.1427,0.3080,3915.0000,-0.4379,0.3127,4231.0000
+Firm + industry-by-year FE,revenue_growth,-0.1236,0.8127,3669.0000,-1.3374,0.8119,3958.0000
+Event study pre-trend F,roa,6.2063,,,8.5042,,
+Event study pre-trend F,revenue_growth,3.1069,,,6.4296,,

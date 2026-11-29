@@ -1,0 +1,17 @@
+specification,outcome,coef,se,p,observations,firms,r2
+Firm + year FE,roa,-0.3968,0.2169,0.0674,25046,4285,0.7027
+Firm + year FE,revenue_growth,-1.3241,0.5574,0.0176,20479,4003,0.3035
++ log assets,roa,-0.5781,0.2035,0.0045,25046,4285,0.7527
++ log assets,revenue_growth,-1.2809,0.5682,0.0242,20479,4003,0.3134
+Firm + industry-by-year FE,roa,-0.4379,0.3127,0.1615,24715,4231,0.7136
+Firm + industry-by-year FE,revenue_growth,-1.3374,0.8119,0.0996,20232,3958,0.3231
+Firms observed before and after,roa,-0.3932,0.2170,0.0700,22130,3418,0.6813
+Firms observed before and after,revenue_growth,-1.3178,0.5571,0.0181,18688,3394,0.2868
+Total assets >= $10M,roa,-0.3054,0.1406,0.0299,23906,4122,0.6453
+Total assets >= $10M,revenue_growth,-1.1130,0.5527,0.0441,19650,3861,0.3144
+"Total assets >= $10M, industry-by-year FE",roa,-0.4557,0.2182,0.0368,23579,4069,0.6644
+"Total assets >= $10M, industry-by-year FE",revenue_growth,-1.3781,0.8171,0.0918,19403,3815,0.3364
+"Eloundou index, firm + year FE",roa,-0.1149,0.0381,0.0026,25046,4285,0.7027
+"Eloundou index, firm + year FE",revenue_growth,-0.1832,0.1105,0.0975,20479,4003,0.3034
+"Eloundou index, industry-by-year FE",roa,-0.1128,0.0690,0.1020,24715,4231,0.7136
+"Eloundou index, industry-by-year FE",revenue_growth,-0.6882,0.1917,0.0003,20232,3958,0.3235
