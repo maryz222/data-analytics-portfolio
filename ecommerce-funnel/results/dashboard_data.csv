@@ -1,0 +1,420 @@
+week_start,device,visitor,source,sessions,viewed,viewed_and_carted,viewed_list,viewed_list_and_carted,checkouts,reached_payment,orders,revenue
+2020-10-26,desktop,new,Direct,272,58,0,48,0,8,1,1,87.0
+2020-10-26,desktop,new,Organic search,445,91,0,69,0,13,0,0,0.0
+2020-10-26,desktop,new,Other or hidden,187,29,0,26,0,6,1,0,0.0
+2020-10-26,desktop,new,Paid search,62,10,0,8,0,1,0,0,0.0
+2020-10-26,desktop,new,Referral,190,46,0,35,0,9,4,2,73.0
+2020-10-26,desktop,returning,Direct,75,11,0,10,0,4,2,1,72.0
+2020-10-26,desktop,returning,Organic search,101,18,0,14,0,3,2,2,95.0
+2020-10-26,desktop,returning,Other or hidden,90,17,0,15,0,4,4,1,60.0
+2020-10-26,desktop,returning,Paid search,6,2,0,2,0,1,1,0,0.0
+2020-10-26,desktop,returning,Referral,100,21,0,16,0,9,7,2,179.0
+2020-10-26,mobile,new,Direct,202,42,0,30,0,8,2,2,105.0
+2020-10-26,mobile,new,Organic search,299,67,0,55,0,9,0,0,0.0
+2020-10-26,mobile,new,Other or hidden,142,31,0,26,0,7,2,1,34.0
+2020-10-26,mobile,new,Paid search,34,7,0,7,0,2,0,0,0.0
+2020-10-26,mobile,new,Referral,102,17,0,13,0,3,0,0,0.0
+2020-10-26,mobile,returning,Direct,63,20,0,15,0,3,2,1,13.0
+2020-10-26,mobile,returning,Organic search,58,10,0,8,0,0,0,0,0.0
+2020-10-26,mobile,returning,Other or hidden,69,17,0,11,0,2,0,0,0.0
+2020-10-26,mobile,returning,Paid search,4,1,0,1,0,0,0,0,0.0
+2020-10-26,mobile,returning,Referral,74,10,1,9,1,3,1,0,0.0
+2020-10-26,tablet,new,Direct,5,1,0,0,0,0,0,0,0.0
+2020-10-26,tablet,new,Organic search,12,5,0,3,0,0,0,0,0.0
+2020-10-26,tablet,new,Other or hidden,12,0,0,0,0,0,0,0,0.0
+2020-10-26,tablet,new,Paid search,1,1,0,1,0,0,0,0,0.0
+2020-10-26,tablet,new,Referral,7,2,0,2,0,0,0,0,0.0
+2020-10-26,tablet,returning,Direct,1,0,0,0,0,0,0,0,0.0
+2020-10-26,tablet,returning,Organic search,3,1,0,1,0,0,0,0,0.0
+2020-10-26,tablet,returning,Other or hidden,3,1,0,1,0,0,0,0,0.0
+2020-10-26,tablet,returning,Paid search,1,0,0,0,0,0,0,0,0.0
+2020-10-26,tablet,returning,Referral,5,1,0,1,0,0,0,0,0.0
+2020-11-02,desktop,new,Direct,2266,479,0,385,0,67,20,11,451.0
+2020-11-02,desktop,new,Organic search,3714,807,0,642,0,142,25,16,972.0
+2020-11-02,desktop,new,Other or hidden,1780,402,0,329,0,68,20,14,1052.0
+2020-11-02,desktop,new,Paid search,547,122,0,91,0,18,8,5,364.0
+2020-11-02,desktop,new,Referral,1407,319,0,258,0,54,14,8,440.0
+2020-11-02,desktop,returning,Direct,1022,221,0,176,0,34,26,18,1830.0
+2020-11-02,desktop,returning,Organic search,1083,232,0,191,0,31,24,19,1303.0
+2020-11-02,desktop,returning,Other or hidden,1295,296,0,242,0,55,43,26,3102.0
+2020-11-02,desktop,returning,Paid search,69,18,0,16,0,4,3,2,74.0
+2020-11-02,desktop,returning,Referral,1240,260,0,218,0,41,36,26,2648.0
+2020-11-02,mobile,new,Direct,1567,330,0,264,0,41,10,5,353.0
+2020-11-02,mobile,new,Organic search,2553,554,0,431,0,92,24,13,1259.0
+2020-11-02,mobile,new,Other or hidden,1173,262,0,205,0,41,11,7,258.0
+2020-11-02,mobile,new,Paid search,387,92,0,72,0,9,2,1,28.0
+2020-11-02,mobile,new,Referral,962,213,0,167,0,31,10,5,257.0
+2020-11-02,mobile,returning,Direct,730,179,0,153,0,34,25,17,1037.0
+2020-11-02,mobile,returning,Organic search,790,197,0,170,0,33,21,15,882.0
+2020-11-02,mobile,returning,Other or hidden,943,204,0,168,0,30,26,13,950.0
+2020-11-02,mobile,returning,Paid search,47,13,0,12,0,2,0,0,0.0
+2020-11-02,mobile,returning,Referral,859,191,0,164,0,35,27,20,1616.0
+2020-11-02,tablet,new,Direct,82,18,0,14,0,3,1,1,120.0
+2020-11-02,tablet,new,Organic search,148,36,0,26,0,2,0,0,0.0
+2020-11-02,tablet,new,Other or hidden,74,16,0,11,0,4,1,1,56.0
+2020-11-02,tablet,new,Paid search,17,6,0,5,0,1,1,0,0.0
+2020-11-02,tablet,new,Referral,58,15,0,13,0,2,0,0,0.0
+2020-11-02,tablet,returning,Direct,34,7,0,5,0,0,0,0,0.0
+2020-11-02,tablet,returning,Organic search,46,11,0,9,0,2,1,1,199.0
+2020-11-02,tablet,returning,Other or hidden,50,11,0,11,0,5,4,4,248.0
+2020-11-02,tablet,returning,Paid search,2,1,0,1,0,1,1,0,0.0
+2020-11-02,tablet,returning,Referral,46,15,0,9,0,2,2,1,22.0
+2020-11-09,desktop,new,Direct,2086,528,0,426,0,94,30,18,1537.0
+2020-11-09,desktop,new,Organic search,3213,810,0,645,0,134,47,25,1255.0
+2020-11-09,desktop,new,Other or hidden,1601,386,0,311,0,73,28,19,967.0
+2020-11-09,desktop,new,Paid search,468,104,0,88,0,18,6,3,178.0
+2020-11-09,desktop,new,Referral,1210,296,0,240,0,48,13,7,318.0
+2020-11-09,desktop,returning,Direct,1031,262,0,202,0,48,39,28,1564.0
+2020-11-09,desktop,returning,Organic search,1029,240,0,198,0,40,26,19,1217.0
+2020-11-09,desktop,returning,Other or hidden,1205,284,0,239,0,72,56,34,2207.0
+2020-11-09,desktop,returning,Paid search,50,14,0,13,0,0,0,0,0.0
+2020-11-09,desktop,returning,Referral,1173,311,0,262,0,82,65,47,3104.0
+2020-11-09,mobile,new,Direct,1369,320,0,262,0,47,12,9,622.0
+2020-11-09,mobile,new,Organic search,2268,555,0,453,0,122,35,18,876.0
+2020-11-09,mobile,new,Other or hidden,1097,266,0,214,0,43,14,8,307.0
+2020-11-09,mobile,new,Paid search,330,66,0,53,0,13,4,3,166.0
+2020-11-09,mobile,new,Referral,830,202,0,155,0,33,6,2,93.0
+2020-11-09,mobile,returning,Direct,653,199,0,173,0,35,30,18,990.0
+2020-11-09,mobile,returning,Organic search,705,178,0,144,0,33,28,19,2300.0
+2020-11-09,mobile,returning,Other or hidden,817,215,0,185,0,58,50,35,3048.0
+2020-11-09,mobile,returning,Paid search,37,8,0,6,0,1,1,1,162.0
+2020-11-09,mobile,returning,Referral,829,211,0,186,0,35,31,24,1805.0
+2020-11-09,tablet,new,Direct,72,19,0,16,0,5,1,1,10.0
+2020-11-09,tablet,new,Organic search,146,29,0,23,0,3,0,0,0.0
+2020-11-09,tablet,new,Other or hidden,60,14,0,12,0,1,0,0,0.0
+2020-11-09,tablet,new,Paid search,19,1,0,1,0,0,0,0,0.0
+2020-11-09,tablet,new,Referral,49,12,0,9,0,1,1,0,0.0
+2020-11-09,tablet,returning,Direct,36,7,0,5,0,0,0,0,0.0
+2020-11-09,tablet,returning,Organic search,36,8,0,8,0,1,1,0,0.0
+2020-11-09,tablet,returning,Other or hidden,51,11,0,10,0,0,0,0,0.0
+2020-11-09,tablet,returning,Paid search,2,1,0,1,0,0,0,0,0.0
+2020-11-09,tablet,returning,Referral,36,9,0,8,0,2,2,1,174.0
+2020-11-16,desktop,new,Direct,2382,623,55,510,55,77,30,25,1818.0
+2020-11-16,desktop,new,Organic search,3835,981,70,772,70,117,36,19,1269.0
+2020-11-16,desktop,new,Other or hidden,1778,435,33,334,33,55,12,9,850.0
+2020-11-16,desktop,new,Paid search,523,150,5,117,5,18,4,3,153.0
+2020-11-16,desktop,new,Referral,1401,356,33,289,33,63,23,16,2078.0
+2020-11-16,desktop,returning,Direct,1089,270,17,213,17,53,41,27,2258.0
+2020-11-16,desktop,returning,Organic search,1165,272,16,220,16,36,32,22,1256.0
+2020-11-16,desktop,returning,Other or hidden,1426,382,42,320,42,78,65,45,2400.0
+2020-11-16,desktop,returning,Paid search,73,22,1,19,1,7,7,4,102.0
+2020-11-16,desktop,returning,Referral,1391,345,26,284,26,64,57,32,1757.0
+2020-11-16,mobile,new,Direct,1669,410,30,345,30,71,25,16,1025.0
+2020-11-16,mobile,new,Organic search,2554,662,47,538,47,98,30,23,1230.0
+2020-11-16,mobile,new,Other or hidden,1211,293,24,221,24,38,12,11,833.0
+2020-11-16,mobile,new,Paid search,359,108,5,89,5,14,7,6,287.0
+2020-11-16,mobile,new,Referral,1013,261,26,211,26,42,12,7,647.0
+2020-11-16,mobile,returning,Direct,755,182,15,159,15,38,32,20,1340.0
+2020-11-16,mobile,returning,Organic search,811,234,25,205,25,62,53,33,2691.0
+2020-11-16,mobile,returning,Other or hidden,977,268,22,219,22,51,40,28,1838.0
+2020-11-16,mobile,returning,Paid search,49,12,2,11,2,3,3,1,46.0
+2020-11-16,mobile,returning,Referral,886,220,24,180,24,38,31,22,1324.0
+2020-11-16,tablet,new,Direct,90,17,0,16,0,8,4,2,56.0
+2020-11-16,tablet,new,Organic search,149,38,4,28,4,4,0,0,0.0
+2020-11-16,tablet,new,Other or hidden,63,18,1,16,1,3,2,1,22.0
+2020-11-16,tablet,new,Paid search,19,5,0,4,0,0,0,0,0.0
+2020-11-16,tablet,new,Referral,57,18,2,12,2,4,1,0,0.0
+2020-11-16,tablet,returning,Direct,38,8,0,6,0,1,1,1,40.0
+2020-11-16,tablet,returning,Organic search,39,5,0,3,0,1,1,1,161.0
+2020-11-16,tablet,returning,Other or hidden,59,14,1,13,1,2,1,0,0.0
+2020-11-16,tablet,returning,Paid search,4,0,0,0,0,0,0,0,0.0
+2020-11-16,tablet,returning,Referral,49,13,1,11,1,0,0,0,0.0
+2020-11-23,desktop,new,Direct,2665,602,109,490,109,104,37,24,1296.0
+2020-11-23,desktop,new,Organic search,4265,959,190,785,190,172,67,47,3155.0
+2020-11-23,desktop,new,Other or hidden,2078,479,99,403,99,91,35,23,1595.0
+2020-11-23,desktop,new,Paid search,578,155,30,134,30,26,8,5,441.0
+2020-11-23,desktop,new,Referral,1631,387,69,325,69,64,27,20,1606.0
+2020-11-23,desktop,returning,Direct,1063,256,43,205,43,56,45,33,3095.0
+2020-11-23,desktop,returning,Organic search,1110,268,46,214,46,58,44,36,2286.0
+2020-11-23,desktop,returning,Other or hidden,1346,346,78,303,78,100,77,58,3413.0
+2020-11-23,desktop,returning,Paid search,73,20,4,15,4,4,3,3,104.0
+2020-11-23,desktop,returning,Referral,1238,309,63,259,63,67,46,35,3222.0
+2020-11-23,mobile,new,Direct,1841,401,69,337,69,67,30,23,1725.0
+2020-11-23,mobile,new,Organic search,2921,639,120,526,120,100,47,34,4295.0
+2020-11-23,mobile,new,Other or hidden,1435,340,64,266,64,49,18,11,581.0
+2020-11-23,mobile,new,Paid search,389,89,19,67,19,18,10,5,130.0
+2020-11-23,mobile,new,Referral,1090,263,36,219,36,46,20,13,592.0
+2020-11-23,mobile,returning,Direct,777,178,38,155,38,45,34,24,1864.0
+2020-11-23,mobile,returning,Organic search,801,192,40,160,40,41,33,25,2167.0
+2020-11-23,mobile,returning,Other or hidden,923,234,47,203,47,68,56,41,3315.0
+2020-11-23,mobile,returning,Paid search,45,9,0,6,0,4,4,3,127.0
+2020-11-23,mobile,returning,Referral,918,219,45,191,45,61,52,36,2062.0
+2020-11-23,tablet,new,Direct,93,14,2,8,2,2,1,0,0.0
+2020-11-23,tablet,new,Organic search,153,44,7,39,7,12,5,1,0.0
+2020-11-23,tablet,new,Other or hidden,70,20,5,18,5,3,1,1,14.0
+2020-11-23,tablet,new,Paid search,23,4,1,4,1,0,0,0,0.0
+2020-11-23,tablet,new,Referral,68,12,1,9,1,0,0,0,0.0
+2020-11-23,tablet,returning,Direct,33,6,2,3,2,2,2,2,89.0
+2020-11-23,tablet,returning,Organic search,46,13,4,10,4,3,3,2,245.0
+2020-11-23,tablet,returning,Other or hidden,51,20,4,17,4,6,5,3,197.0
+2020-11-23,tablet,returning,Paid search,5,4,0,4,0,1,1,0,0.0
+2020-11-23,tablet,returning,Referral,51,21,7,18,7,8,8,7,609.0
+2020-11-30,desktop,new,Direct,2942,743,246,610,246,118,39,26,1561.0
+2020-11-30,desktop,new,Organic search,4789,1155,343,916,343,165,73,51,2865.0
+2020-11-30,desktop,new,Other or hidden,2240,544,182,441,182,94,36,27,1157.0
+2020-11-30,desktop,new,Paid search,740,177,51,142,51,26,12,11,911.0
+2020-11-30,desktop,new,Referral,1825,441,133,352,133,68,30,18,1603.0
+2020-11-30,desktop,returning,Direct,1207,313,104,260,104,79,61,44,2602.0
+2020-11-30,desktop,returning,Organic search,1279,356,136,305,136,95,78,52,4593.0
+2020-11-30,desktop,returning,Other or hidden,1485,391,146,337,146,82,72,52,3420.0
+2020-11-30,desktop,returning,Paid search,88,24,14,23,14,5,5,4,291.0
+2020-11-30,desktop,returning,Referral,1496,406,162,360,162,99,80,55,4171.0
+2020-11-30,mobile,new,Direct,2004,472,147,378,147,82,32,22,1039.0
+2020-11-30,mobile,new,Organic search,3276,776,245,618,245,122,52,34,2799.0
+2020-11-30,mobile,new,Other or hidden,1487,373,120,304,120,67,29,20,1807.0
+2020-11-30,mobile,new,Paid search,488,99,37,80,37,15,5,4,189.0
+2020-11-30,mobile,new,Referral,1158,283,97,227,97,46,20,14,880.0
+2020-11-30,mobile,returning,Direct,775,201,64,167,64,36,29,23,1863.0
+2020-11-30,mobile,returning,Organic search,982,266,99,223,99,58,48,35,2127.0
+2020-11-30,mobile,returning,Other or hidden,1070,295,125,236,125,58,45,35,2462.0
+2020-11-30,mobile,returning,Paid search,59,14,8,11,8,4,3,1,71.0
+2020-11-30,mobile,returning,Referral,998,281,100,232,100,73,61,47,3126.0
+2020-11-30,tablet,new,Direct,108,28,9,21,9,4,1,1,62.0
+2020-11-30,tablet,new,Organic search,195,47,14,39,14,4,2,2,78.0
+2020-11-30,tablet,new,Other or hidden,96,22,6,18,6,3,1,1,30.0
+2020-11-30,tablet,new,Paid search,27,9,4,7,4,0,0,0,0.0
+2020-11-30,tablet,new,Referral,70,17,8,16,8,3,1,1,13.0
+2020-11-30,tablet,returning,Direct,47,14,4,10,4,1,1,1,76.0
+2020-11-30,tablet,returning,Organic search,52,9,4,8,4,4,3,1,71.0
+2020-11-30,tablet,returning,Other or hidden,56,18,7,17,7,7,7,6,140.0
+2020-11-30,tablet,returning,Paid search,1,0,0,0,0,0,0,0,0.0
+2020-11-30,tablet,returning,Referral,48,8,4,8,4,1,1,1,57.0
+2020-12-07,desktop,new,Direct,3911,755,250,594,250,124,54,37,2897.0
+2020-12-07,desktop,new,Organic search,6175,1187,356,953,356,173,77,57,4062.0
+2020-12-07,desktop,new,Other or hidden,3000,540,144,416,144,77,37,29,1975.0
+2020-12-07,desktop,new,Paid search,860,135,44,107,44,25,15,12,529.0
+2020-12-07,desktop,new,Referral,2416,469,144,358,144,85,38,28,1776.0
+2020-12-07,desktop,returning,Direct,1341,411,170,353,170,108,88,71,6306.0
+2020-12-07,desktop,returning,Organic search,1414,400,138,342,138,97,87,69,5343.0
+2020-12-07,desktop,returning,Other or hidden,1776,506,194,440,194,140,116,92,5682.0
+2020-12-07,desktop,returning,Paid search,100,28,13,24,13,8,6,5,337.0
+2020-12-07,desktop,returning,Referral,1683,471,141,392,141,98,83,65,4147.0
+2020-12-07,mobile,new,Direct,2563,484,156,398,156,76,33,27,1162.0
+2020-12-07,mobile,new,Organic search,4214,797,234,625,234,116,54,41,2954.0
+2020-12-07,mobile,new,Other or hidden,2036,386,121,294,121,62,24,16,1213.0
+2020-12-07,mobile,new,Paid search,640,115,33,93,33,15,5,5,178.0
+2020-12-07,mobile,new,Referral,1555,288,87,224,87,48,16,13,675.0
+2020-12-07,mobile,returning,Direct,851,233,101,203,101,64,54,36,3556.0
+2020-12-07,mobile,returning,Organic search,997,272,96,232,96,70,59,46,4256.0
+2020-12-07,mobile,returning,Other or hidden,1185,295,116,257,116,81,70,52,3866.0
+2020-12-07,mobile,returning,Paid search,66,22,9,19,9,6,4,2,200.0
+2020-12-07,mobile,returning,Referral,1095,289,119,244,119,80,71,57,3915.0
+2020-12-07,tablet,new,Direct,136,23,6,18,6,1,0,0,0.0
+2020-12-07,tablet,new,Organic search,223,34,8,26,8,6,2,2,79.0
+2020-12-07,tablet,new,Other or hidden,115,21,10,16,10,5,3,2,41.0
+2020-12-07,tablet,new,Paid search,44,4,1,2,1,1,1,1,35.0
+2020-12-07,tablet,new,Referral,90,12,3,11,3,2,1,0,0.0
+2020-12-07,tablet,returning,Direct,57,9,4,8,4,4,3,2,190.0
+2020-12-07,tablet,returning,Organic search,47,12,7,11,7,6,5,1,0.0
+2020-12-07,tablet,returning,Other or hidden,65,8,2,6,2,0,0,0,0.0
+2020-12-07,tablet,returning,Paid search,2,0,0,0,0,0,0,0,0.0
+2020-12-07,tablet,returning,Referral,72,15,8,15,8,4,4,4,495.0
+2020-12-14,desktop,new,Direct,3421,634,161,496,161,60,38,28,1750.0
+2020-12-14,desktop,new,Organic search,5420,1053,240,810,240,88,57,37,1909.0
+2020-12-14,desktop,new,Other or hidden,2527,446,121,348,121,44,27,17,1896.0
+2020-12-14,desktop,new,Paid search,800,139,40,108,40,18,9,7,489.0
+2020-12-14,desktop,new,Referral,2061,393,80,303,80,27,19,14,669.0
+2020-12-14,desktop,returning,Direct,1183,304,115,268,115,67,58,44,3548.0
+2020-12-14,desktop,returning,Organic search,1171,350,123,298,123,79,71,51,6488.0
+2020-12-14,desktop,returning,Other or hidden,1375,384,140,338,140,88,68,53,3058.0
+2020-12-14,desktop,returning,Paid search,69,23,13,23,13,8,8,7,555.0
+2020-12-14,desktop,returning,Referral,1356,402,149,353,149,94,73,52,3899.0
+2020-12-14,mobile,new,Direct,2309,455,113,346,113,47,26,22,1195.0
+2020-12-14,mobile,new,Organic search,3666,678,179,527,179,82,50,34,1763.0
+2020-12-14,mobile,new,Other or hidden,1780,339,79,257,79,36,28,16,967.0
+2020-12-14,mobile,new,Paid search,518,73,12,60,12,5,2,2,139.0
+2020-12-14,mobile,new,Referral,1451,255,68,199,68,16,12,7,340.0
+2020-12-14,mobile,returning,Direct,745,219,85,185,85,50,41,32,2493.0
+2020-12-14,mobile,returning,Organic search,898,250,98,211,98,59,49,36,2935.0
+2020-12-14,mobile,returning,Other or hidden,987,279,125,239,125,67,56,45,2751.0
+2020-12-14,mobile,returning,Paid search,50,16,5,13,5,3,2,2,109.0
+2020-12-14,mobile,returning,Referral,908,259,105,231,105,58,48,37,3373.0
+2020-12-14,tablet,new,Direct,145,27,9,23,9,4,1,1,15.0
+2020-12-14,tablet,new,Organic search,187,26,7,23,7,4,1,1,105.0
+2020-12-14,tablet,new,Other or hidden,115,20,5,14,5,1,0,0,0.0
+2020-12-14,tablet,new,Paid search,29,3,1,2,1,1,0,0,0.0
+2020-12-14,tablet,new,Referral,57,6,2,5,2,1,1,1,60.0
+2020-12-14,tablet,returning,Direct,47,13,5,11,5,6,4,2,111.0
+2020-12-14,tablet,returning,Organic search,29,5,0,5,0,0,0,0,0.0
+2020-12-14,tablet,returning,Other or hidden,43,14,6,13,6,1,1,1,100.0
+2020-12-14,tablet,returning,Paid search,6,1,1,1,1,1,1,0,0.0
+2020-12-14,tablet,returning,Referral,58,13,4,11,4,0,0,0,0.0
+2020-12-21,desktop,new,Direct,2286,405,81,293,81,23,14,9,393.0
+2020-12-21,desktop,new,Organic search,3847,643,115,485,115,41,27,21,1085.0
+2020-12-21,desktop,new,Other or hidden,1830,309,67,242,67,15,11,7,386.0
+2020-12-21,desktop,new,Paid search,534,79,11,45,11,2,1,1,61.0
+2020-12-21,desktop,new,Referral,1455,241,43,186,43,8,3,3,372.0
+2020-12-21,desktop,returning,Direct,576,145,50,125,50,29,25,19,1373.0
+2020-12-21,desktop,returning,Organic search,602,151,46,135,46,22,17,14,903.0
+2020-12-21,desktop,returning,Other or hidden,779,210,82,178,82,41,31,23,1470.0
+2020-12-21,desktop,returning,Paid search,49,14,5,11,5,4,3,3,85.0
+2020-12-21,desktop,returning,Referral,730,170,54,140,54,30,24,19,2213.0
+2020-12-21,mobile,new,Direct,1605,266,49,196,49,24,17,13,563.0
+2020-12-21,mobile,new,Organic search,2651,442,85,340,85,32,21,13,404.0
+2020-12-21,mobile,new,Other or hidden,1261,205,37,154,37,17,11,9,398.0
+2020-12-21,mobile,new,Paid search,377,48,7,35,7,3,2,1,14.0
+2020-12-21,mobile,new,Referral,978,158,38,116,38,13,8,5,195.0
+2020-12-21,mobile,returning,Direct,445,110,36,95,36,21,14,12,1001.0
+2020-12-21,mobile,returning,Organic search,457,122,41,111,41,20,18,12,545.0
+2020-12-21,mobile,returning,Other or hidden,570,149,62,128,62,32,26,21,905.0
+2020-12-21,mobile,returning,Paid search,29,10,7,9,7,2,2,1,26.0
+2020-12-21,mobile,returning,Referral,531,140,48,125,48,23,22,19,992.0
+2020-12-21,tablet,new,Direct,98,19,2,12,2,1,0,0,0.0
+2020-12-21,tablet,new,Organic search,145,28,3,19,3,1,1,0,0.0
+2020-12-21,tablet,new,Other or hidden,79,11,0,11,0,1,0,0,0.0
+2020-12-21,tablet,new,Paid search,14,3,1,2,1,0,0,0,0.0
+2020-12-21,tablet,new,Referral,58,11,3,7,3,2,1,0,0.0
+2020-12-21,tablet,returning,Direct,18,5,2,4,2,2,2,2,119.0
+2020-12-21,tablet,returning,Organic search,24,12,4,12,4,3,3,3,192.0
+2020-12-21,tablet,returning,Other or hidden,25,3,2,3,2,2,2,2,67.0
+2020-12-21,tablet,returning,Paid search,1,1,0,1,0,0,0,0,0.0
+2020-12-21,tablet,returning,Referral,29,5,3,4,3,2,2,1,16.0
+2020-12-28,desktop,new,Direct,2355,337,61,241,61,17,13,9,640.0
+2020-12-28,desktop,new,Organic search,3680,490,66,345,66,25,12,6,546.0
+2020-12-28,desktop,new,Other or hidden,1760,254,49,175,49,19,8,6,275.0
+2020-12-28,desktop,new,Paid search,515,74,13,52,13,4,4,2,42.0
+2020-12-28,desktop,new,Referral,1382,171,27,129,27,8,6,3,786.0
+2020-12-28,desktop,returning,Direct,505,100,36,84,36,19,16,8,562.0
+2020-12-28,desktop,returning,Organic search,539,108,33,96,33,17,16,13,994.0
+2020-12-28,desktop,returning,Other or hidden,626,138,44,115,44,29,21,17,1424.0
+2020-12-28,desktop,returning,Paid search,40,9,1,8,1,2,1,1,22.0
+2020-12-28,desktop,returning,Referral,594,121,43,107,43,16,13,10,1609.0
+2020-12-28,mobile,new,Direct,1526,212,38,161,38,13,8,4,172.0
+2020-12-28,mobile,new,Organic search,2455,355,69,257,69,20,12,9,223.0
+2020-12-28,mobile,new,Other or hidden,1152,153,21,117,21,9,5,4,122.0
+2020-12-28,mobile,new,Paid search,312,39,5,27,5,0,0,0,0.0
+2020-12-28,mobile,new,Referral,942,133,19,95,19,5,3,3,270.0
+2020-12-28,mobile,returning,Direct,351,64,17,53,17,8,8,7,357.0
+2020-12-28,mobile,returning,Organic search,392,82,27,65,27,13,10,8,114.0
+2020-12-28,mobile,returning,Other or hidden,440,104,35,93,35,16,14,11,353.0
+2020-12-28,mobile,returning,Paid search,20,5,4,5,4,0,0,0,0.0
+2020-12-28,mobile,returning,Referral,369,79,30,65,30,14,14,11,417.0
+2020-12-28,tablet,new,Direct,80,10,1,9,1,0,0,0,0.0
+2020-12-28,tablet,new,Organic search,157,29,7,20,7,4,4,3,108.0
+2020-12-28,tablet,new,Other or hidden,73,15,3,11,3,0,0,0,0.0
+2020-12-28,tablet,new,Paid search,34,5,1,3,1,1,1,1,137.0
+2020-12-28,tablet,new,Referral,49,5,0,3,0,0,0,0,0.0
+2020-12-28,tablet,returning,Direct,18,2,1,1,1,1,1,1,30.0
+2020-12-28,tablet,returning,Organic search,26,6,1,5,1,0,0,0,0.0
+2020-12-28,tablet,returning,Other or hidden,19,3,1,3,1,1,1,1,55.0
+2020-12-28,tablet,returning,Referral,33,8,2,6,2,0,0,0,0.0
+2021-01-04,desktop,new,Direct,3094,459,77,334,77,29,17,14,652.0
+2021-01-04,desktop,new,Organic search,5100,714,121,541,121,32,16,13,793.0
+2021-01-04,desktop,new,Other or hidden,2321,315,69,240,69,20,13,8,454.0
+2021-01-04,desktop,new,Paid search,727,111,17,81,17,4,4,4,90.0
+2021-01-04,desktop,new,Referral,1845,237,55,183,55,21,8,4,385.0
+2021-01-04,desktop,returning,Direct,806,159,35,123,35,18,15,14,689.0
+2021-01-04,desktop,returning,Organic search,880,201,63,163,63,31,22,16,1151.0
+2021-01-04,desktop,returning,Other or hidden,1003,204,63,174,63,24,19,13,553.0
+2021-01-04,desktop,returning,Paid search,43,11,5,10,5,1,1,1,44.0
+2021-01-04,desktop,returning,Referral,915,189,64,170,64,29,19,11,674.0
+2021-01-04,mobile,new,Direct,2183,282,55,207,55,18,14,9,688.0
+2021-01-04,mobile,new,Organic search,3539,458,77,347,77,23,16,11,656.0
+2021-01-04,mobile,new,Other or hidden,1663,216,40,168,40,13,6,5,161.0
+2021-01-04,mobile,new,Paid search,455,68,14,54,14,3,2,2,27.0
+2021-01-04,mobile,new,Referral,1237,171,27,128,27,11,7,6,302.0
+2021-01-04,mobile,returning,Direct,542,101,34,85,34,8,7,5,310.0
+2021-01-04,mobile,returning,Organic search,617,125,37,108,37,14,10,6,436.0
+2021-01-04,mobile,returning,Other or hidden,642,130,36,114,36,20,15,10,424.0
+2021-01-04,mobile,returning,Paid search,44,12,3,11,3,1,0,0,0.0
+2021-01-04,mobile,returning,Referral,699,151,42,126,42,15,10,7,368.0
+2021-01-04,tablet,new,Direct,140,22,3,15,3,1,1,1,42.0
+2021-01-04,tablet,new,Organic search,187,31,7,20,7,2,1,0,0.0
+2021-01-04,tablet,new,Other or hidden,107,16,3,12,3,0,0,0,0.0
+2021-01-04,tablet,new,Paid search,29,7,1,5,1,1,1,0,0.0
+2021-01-04,tablet,new,Referral,63,19,2,14,2,0,0,0,0.0
+2021-01-04,tablet,returning,Direct,33,5,2,4,2,1,1,0,0.0
+2021-01-04,tablet,returning,Organic search,28,6,1,6,1,1,1,1,0.0
+2021-01-04,tablet,returning,Other or hidden,39,10,2,10,2,2,2,1,63.0
+2021-01-04,tablet,returning,Paid search,2,1,1,1,1,1,1,0,0.0
+2021-01-04,tablet,returning,Referral,46,5,1,5,1,1,0,0,0.0
+2021-01-11,desktop,new,Direct,2962,470,96,350,96,29,14,6,122.0
+2021-01-11,desktop,new,Organic search,4648,732,125,561,125,51,33,18,756.0
+2021-01-11,desktop,new,Other or hidden,2198,350,67,263,67,23,15,11,566.0
+2021-01-11,desktop,new,Paid search,616,102,19,75,19,7,5,4,141.0
+2021-01-11,desktop,new,Referral,1734,301,57,228,57,16,11,9,308.0
+2021-01-11,desktop,returning,Direct,842,190,50,162,50,32,27,20,846.0
+2021-01-11,desktop,returning,Organic search,895,193,72,167,72,34,26,15,589.0
+2021-01-11,desktop,returning,Other or hidden,1047,229,69,194,69,43,33,24,1475.0
+2021-01-11,desktop,returning,Paid search,55,18,8,16,8,2,2,1,60.0
+2021-01-11,desktop,returning,Referral,913,205,69,175,69,31,27,21,1068.0
+2021-01-11,mobile,new,Direct,2052,320,56,242,56,22,17,12,619.0
+2021-01-11,mobile,new,Organic search,3266,518,105,393,105,46,28,19,1002.0
+2021-01-11,mobile,new,Other or hidden,1576,250,45,191,45,13,10,6,260.0
+2021-01-11,mobile,new,Paid search,442,64,9,42,9,3,3,2,122.0
+2021-01-11,mobile,new,Referral,1303,226,35,167,35,10,5,4,359.0
+2021-01-11,mobile,returning,Direct,550,108,37,93,37,16,10,10,1079.0
+2021-01-11,mobile,returning,Organic search,609,156,53,126,53,24,19,15,832.0
+2021-01-11,mobile,returning,Other or hidden,716,147,46,127,46,24,19,12,841.0
+2021-01-11,mobile,returning,Paid search,33,7,3,5,3,0,0,0,0.0
+2021-01-11,mobile,returning,Referral,631,149,48,124,48,25,20,13,784.0
+2021-01-11,tablet,new,Direct,114,26,2,16,2,1,0,0,0.0
+2021-01-11,tablet,new,Organic search,185,34,6,22,6,1,1,1,101.0
+2021-01-11,tablet,new,Other or hidden,72,11,3,9,3,2,2,1,13.0
+2021-01-11,tablet,new,Paid search,29,2,0,2,0,0,0,0,0.0
+2021-01-11,tablet,new,Referral,71,9,0,5,0,0,0,0,0.0
+2021-01-11,tablet,returning,Direct,33,6,1,6,1,0,0,0,0.0
+2021-01-11,tablet,returning,Organic search,29,7,1,7,1,0,0,0,0.0
+2021-01-11,tablet,returning,Other or hidden,48,11,3,9,3,1,1,1,55.0
+2021-01-11,tablet,returning,Paid search,1,0,0,0,0,0,0,0,0.0
+2021-01-11,tablet,returning,Referral,37,9,4,7,4,3,2,2,86.0
+2021-01-18,desktop,new,Direct,2853,618,98,356,98,38,22,12,629.0
+2021-01-18,desktop,new,Organic search,4551,1044,138,569,138,73,55,36,2308.0
+2021-01-18,desktop,new,Other or hidden,2182,515,74,286,74,36,23,18,1378.0
+2021-01-18,desktop,new,Paid search,685,141,9,73,9,6,4,4,278.0
+2021-01-18,desktop,new,Referral,1693,425,59,245,59,30,18,10,722.0
+2021-01-18,desktop,returning,Direct,832,205,68,163,68,40,31,21,1078.0
+2021-01-18,desktop,returning,Organic search,974,254,83,205,83,62,50,35,2827.0
+2021-01-18,desktop,returning,Other or hidden,1102,285,87,235,87,51,45,34,2126.0
+2021-01-18,desktop,returning,Paid search,63,19,6,16,6,5,4,4,228.0
+2021-01-18,desktop,returning,Referral,1056,273,84,211,84,58,51,41,2654.0
+2021-01-18,mobile,new,Direct,1925,414,66,249,66,36,26,18,1351.0
+2021-01-18,mobile,new,Organic search,3004,677,78,378,78,40,24,14,861.0
+2021-01-18,mobile,new,Other or hidden,1495,345,51,191,51,24,15,12,798.0
+2021-01-18,mobile,new,Paid search,425,99,17,55,17,10,8,4,403.0
+2021-01-18,mobile,new,Referral,1218,258,40,153,40,17,10,9,526.0
+2021-01-18,mobile,returning,Direct,572,149,44,124,44,24,21,18,1569.0
+2021-01-18,mobile,returning,Organic search,671,184,61,156,61,40,37,31,2040.0
+2021-01-18,mobile,returning,Other or hidden,728,203,50,169,50,38,28,21,879.0
+2021-01-18,mobile,returning,Paid search,50,10,3,10,3,1,1,1,24.0
+2021-01-18,mobile,returning,Referral,799,218,63,184,63,41,34,23,2693.0
+2021-01-18,tablet,new,Direct,109,17,0,7,0,1,1,1,40.0
+2021-01-18,tablet,new,Organic search,174,37,7,25,7,4,3,1,20.0
+2021-01-18,tablet,new,Other or hidden,92,22,3,11,3,0,0,0,0.0
+2021-01-18,tablet,new,Paid search,21,6,1,3,1,0,0,0,0.0
+2021-01-18,tablet,new,Referral,59,19,4,8,4,2,2,2,157.0
+2021-01-18,tablet,returning,Direct,41,14,4,9,4,3,2,2,232.0
+2021-01-18,tablet,returning,Organic search,33,9,3,9,3,1,1,1,93.0
+2021-01-18,tablet,returning,Other or hidden,35,16,4,11,4,2,1,1,88.0
+2021-01-18,tablet,returning,Paid search,3,1,0,1,0,0,0,0,0.0
+2021-01-18,tablet,returning,Referral,33,7,1,5,1,1,1,1,44.0
+2021-01-25,desktop,new,Direct,2716,636,88,351,88,42,23,19,276.0
+2021-01-25,desktop,new,Organic search,4189,942,117,546,117,44,24,16,274.0
+2021-01-25,desktop,new,Other or hidden,2030,465,66,255,66,26,19,6,205.0
+2021-01-25,desktop,new,Paid search,625,143,17,78,17,5,3,1,0.0
+2021-01-25,desktop,new,Referral,1626,359,37,211,37,13,11,7,252.0
+2021-01-25,desktop,returning,Direct,868,208,73,176,73,47,38,31,322.0
+2021-01-25,desktop,returning,Organic search,955,255,61,198,61,40,29,19,192.0
+2021-01-25,desktop,returning,Other or hidden,1197,321,88,236,88,51,42,27,281.0
+2021-01-25,desktop,returning,Paid search,62,13,6,10,6,3,2,1,162.0
+2021-01-25,desktop,returning,Referral,1078,248,71,199,71,44,35,30,796.0
+2021-01-25,mobile,new,Direct,1765,408,63,249,63,31,19,12,112.0
+2021-01-25,mobile,new,Organic search,2936,645,78,372,78,26,18,13,54.0
+2021-01-25,mobile,new,Other or hidden,1406,324,51,193,51,17,10,9,116.0
+2021-01-25,mobile,new,Paid search,405,99,13,55,13,7,5,2,52.0
+2021-01-25,mobile,new,Referral,1119,263,30,138,30,16,9,7,15.0
+2021-01-25,mobile,returning,Direct,579,151,45,120,45,29,23,18,275.0
+2021-01-25,mobile,returning,Organic search,660,173,40,134,40,30,27,22,823.0
+2021-01-25,mobile,returning,Other or hidden,759,184,56,155,56,43,38,30,352.0
+2021-01-25,mobile,returning,Paid search,42,11,2,8,2,4,3,3,43.0
+2021-01-25,mobile,returning,Referral,737,196,62,163,62,45,37,27,433.0
+2021-01-25,tablet,new,Direct,106,20,3,10,3,2,2,1,0.0
+2021-01-25,tablet,new,Organic search,186,38,4,19,4,1,1,1,0.0
+2021-01-25,tablet,new,Other or hidden,72,23,3,13,3,3,1,1,0.0
+2021-01-25,tablet,new,Paid search,25,9,3,8,3,2,1,1,0.0
+2021-01-25,tablet,new,Referral,61,17,2,9,2,3,1,1,0.0
+2021-01-25,tablet,returning,Direct,26,9,4,7,4,3,3,3,132.0
+2021-01-25,tablet,returning,Organic search,38,10,2,8,2,1,1,0,0.0
+2021-01-25,tablet,returning,Other or hidden,39,6,1,6,1,2,2,2,0.0
+2021-01-25,tablet,returning,Paid search,1,0,0,0,0,0,0,0,0.0
+2021-01-25,tablet,returning,Referral,34,11,1,9,1,0,0,0,0.0

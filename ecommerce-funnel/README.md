@@ -1,12 +1,39 @@
-# Where do shoppers drop off in the Google Merchandise Store?
+# Where does the Google Merchandise Store lose orders?
 
 [Back to portfolio](../README.md)
 
-I analyzed three months of Google Analytics event data in BigQuery to see where shoppers exited the purchase funnel and whether mobile shoppers had a harder time completing it.
+**Research question**  
+Where do shoppers drop out between viewing a product and buying it, and what should the store fix first?
 
-**What I found:** The largest drop on both devices was between viewing a product and adding it to the cart. Mobile converted slightly better than desktop at every measured step. After excluding an early period with almost no recorded cart activity, 22.35% of mobile product-view sessions reached the cart, compared with 21.78% on desktop.
+**Conclusion**  
+The biggest apparent loss, between viewing a product and adding it to the cart, cannot be trusted. Product pages never recorded a cart add in 111,475 views. The checkout steps are recorded consistently, and there the loss is concentrated among first-time visitors: 48% of the checkouts they start reach payment, against 82% for returning visitors.
 
-## Funnel results
+**[Open the interactive dashboard](https://maryz222.github.io/data-analytics-portfolio/ecommerce-funnel/dashboard/)** to filter by period, visitor, device and traffic source, and to plan the test.
+
+## Recommendations
+
+1. **Fix cart tracking on product pages first.** A third of orders (1,397 of 4,245) came from a session with no recorded cart add. Some of those shoppers may have filled the cart on an earlier visit, but 460 of the orders were placed on a first visit. Until this is fixed, do not redesign product pages because of the view-to-cart rate.
+2. **Then test a simpler checkout for first-time visitors.** I would start by showing the full cost and delivery date before asking for details. Randomize by visitor and measure orders per started checkout. Detecting a rise from 33.5% to 38.5% takes about 2,900 checkouts, or 7 weeks at this traffic. At this volume, that rise would be worth about 235 orders and $14,000 over 11 weeks.
+3. **Do not fund a mobile-only redesign.** Mobile shoppers finish 47.9% of the checkouts they start, against 45.9% on desktop.
+
+## Findings
+
+| From November 16, 2020 | Checkouts started | Reached payment | Became orders |
+|---|---:|---:|---:|
+| First-time visitors | 4,698 | 48.3% | 33.5% |
+| Returning visitors | 4,387 | 82.1% | 60.9% |
+| Desktop | 5,211 | 64.0% | 45.9% |
+| Mobile | 3,669 | 65.5% | 47.9% |
+
+**Product pages are a blind spot.** The store has 47 list or search pages and 487 product pages in this data. List and search pages recorded 58,539 cart adds, and product pages recorded none. Sessions that saw only product pages still placed 124 orders, so shoppers could buy. The likeliest explanation is missing tracking, though only the store team can confirm it.
+
+**January's falling cart rate comes from the mix of pages.** The share of product-viewing sessions with a recorded cart add fell from 22.5% to 17.6% between the weeks of January 11 and January 25. Among sessions that saw a list page it moved only from 28.8% to 27.6%. Sessions with only product-page views grew from 22% to 36% of the total, and those can never show a cart add.
+
+**Cart tracking also failed for two weeks.** From November 2 to 15 the source recorded no cart adds on any page, despite thousands of product views and 590 orders. The figures above start on November 16.
+
+## Original device comparison
+
+I first compared devices using an ordered funnel within a session, over the full period. These cart rates carry the tracking gaps described above.
 
 | Step | Desktop | Mobile |
 |---|---:|---:|
@@ -15,23 +42,23 @@ I analyzed three months of Google Analytics event data in BigQuery to see where 
 | Begin checkout → purchase | 52.67% | 54.74% |
 | Product view → purchase | 3.50% | 3.77% |
 
-
-Full-period results. The funnel follows events in order within a single session.
-
 ![Weekly product view-to-cart conversion for desktop and mobile](./weekly-view-to-cart.png)
 
-## How I checked the data
+## Limitations
 
-I grouped GA4 events into sessions and measured whether each session advanced to the next step in order. The weekly breakdown showed zero cart conversions on both devices during November 2–15. I checked the raw events and confirmed that the source recorded zero add_to_cart events during those two weeks despite thousands of product views. The reason is unknown. I recalculated the rates from November 16 onward, and the mobile lead remained under one percentage point.
-
-## What I’d recommend
-
-Verify cart tracking first, then break down view-to-cart conversion by traffic channel and product category. That would help the ecommerce team identify where to investigate the largest funnel drop. The measured device gap provides little reason to prioritize a mobile-specific redesign.
+- First-time and returning visitors differ in intent. The gap shows where to test, not how much a fix would gain.
+- A visitor is a browser. Someone who clears cookies counts as first-time again.
+- The data does not show what the checkout looked like, so the proposed change is a hypothesis. Watching a few recorded sessions first would sharpen it.
+- The test size treats each checkout as a separate visitor, so a real test should run slightly longer.
+- Google obscured parts of this public sample, so dollar amounts are illustrative.
 
 Tools and source: BigQuery, SQL, and an obfuscated GA4 event export from the Google Merchandise Store covering November 2020 through January 2021. [Google’s dataset documentation](https://developers.google.com/analytics/bigquery/web-ecommerce-demo-dataset)
 
 ## SQL queries
 
+- [Cart events by page type](./product-page-check.sql) · [result](./results/product_page_check.csv)
+- [Orders with no recorded cart event](./orders-without-cart.sql) · [result](./results/orders_without_cart.csv)
+- [Dashboard data](./dashboard-data.sql) · [result](./results/dashboard_data.csv)
 - [Ordered purchase funnel](./ordered-funnel.sql)
 - [Weekly view-to-cart conversion](./weekly-view-to-cart.sql)
 - [Event and session coverage](./data-coverage-check.sql)

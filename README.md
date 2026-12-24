@@ -22,4 +22,4 @@ Reconciled 18 financial figures against live SEC data and tested how an acquisit
 
 ### [Google Merchandise Store Ecommerce Funnel](./ecommerce-funnel/README.md)
 
-Built a session-level funnel in BigQuery and checked whether two weeks with zero recorded cart activity changed the mobile and desktop comparison.
+Followed 360,000 visits from product view to purchase in BigQuery. Found that product pages never recorded a cart add, which made the store's biggest apparent drop-off unreliable, and that first-time visitors reach payment in 48% of checkouts against 82% for returning ones. Recommended a fix and a sized A/B test. [Open the dashboard](https://maryz222.github.io/data-analytics-portfolio/ecommerce-funnel/dashboard/).

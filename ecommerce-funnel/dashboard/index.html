@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Google Merchandise Store funnel | Dashboard</title>
+<meta name="description" content="Where the Google Merchandise Store loses orders, what to fix first, and how to test it.">
+<style>
+:root{color-scheme:light dark;--bg:#fff;--panel:#fff;--soft:#f6f8fa;--ink:#191919;--ink2:#59636e;--grid:#e4e8ec;--axis:#b7bec7;--model:#257de0;--ercot:#f47230;--band:#cfe3fa;--base:#8b949e;--link:#0b5cc0}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--panel:#151b23;--soft:#151b23;--ink:#f0f6fc;--ink2:#9da7b3;--grid:#2a313a;--axis:#4a525c;--model:#338ced;--ercot:#e76624;--band:#1c3a5e;--base:#7d8590;--link:#6cb0ff}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+main{max-width:1080px;margin:0 auto;padding:32px 20px 56px}
+a{color:var(--link)}
+h1{font-size:clamp(26px,4vw,36px);line-height:1.15;letter-spacing:-.02em;margin:6px 0 8px;text-wrap:balance}
+h2{font-size:22px;letter-spacing:-.01em;margin:44px 0 4px}
+h3{font-size:16px;margin:0}
+p{margin:0 0 8px;max-width:72ch}
+.sub{color:var(--ink2)}
+.small{font-size:14px;color:var(--ink2)}
+ol.recs{list-style:none;margin:16px 0 0;padding:0;border-top:1px solid var(--grid)}
+ol.recs li{display:grid;grid-template-columns:190px 1fr;gap:8px 28px;padding:18px 0;border-bottom:1px solid var(--grid)}
+.num{font-size:28px;font-weight:700;letter-spacing:-.02em;line-height:1.15}
+.num small{display:block;font-size:14px;font-weight:400;letter-spacing:0;color:var(--ink2);margin-top:4px;line-height:1.4}
+ol.recs h3{font-size:18px;margin-bottom:4px}
+.panel{border:1px solid var(--grid);border-radius:10px;background:var(--panel);padding:16px;margin-top:16px;min-width:0}
+.two{display:grid;grid-template-columns:3fr 2fr;gap:16px}
+.controls{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:end;margin-top:14px}
+label{font-size:14px;color:var(--ink2);display:grid;gap:4px}
+select,input,button{font:inherit;font-size:15px;color:var(--ink);background:var(--panel);border:1px solid var(--axis);border-radius:6px;padding:7px 10px;min-height:40px}
+button{cursor:pointer}
+button:hover{background:var(--soft)}
+:focus-visible{outline:2px solid var(--model);outline-offset:2px}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);margin-top:16px;border:1px solid var(--grid);border-radius:10px;background:var(--panel)}
+.tiles div{padding:14px 16px;border-left:1px solid var(--grid)}
+.tiles div:first-child{border-left:0}
+.tiles b{display:block;font-size:26px;letter-spacing:-.02em;line-height:1.2}
+.tiles span{font-size:14px;color:var(--ink2)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;color:var(--ink2);margin:6px 0}
+.legend i{display:inline-block;width:18px;height:0;border-top:3px solid;border-radius:2px;margin-right:7px;vertical-align:middle}
+.legend i.fill{height:12px;border:0}
+.chart{position:relative;touch-action:pan-y}
+.chart svg{display:block;width:100%;overflow:visible}
+.chart text{fill:var(--ink2);font-size:13px}
+.tip{position:absolute;top:0;pointer-events:none;background:var(--panel);border:1px solid var(--axis);border-radius:6px;padding:8px 10px;font-size:13px;white-space:nowrap;box-shadow:0 2px 8px #0002;z-index:2}
+.tip div{color:var(--ink2)}
+.tip b{color:var(--ink);font-variant-numeric:tabular-nums}
+.tip i{display:inline-block;width:12px;border-top:3px solid;margin-right:6px;vertical-align:middle}
+.scroll{overflow-x:auto;max-height:340px}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:6px 10px;border-bottom:1px solid var(--grid);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+summary{cursor:pointer;font-size:14px;color:var(--link);padding:8px 0}
+@media (max-width:760px){.two{grid-template-columns:1fr}ol.recs li{grid-template-columns:1fr}.tiles{grid-template-columns:1fr 1fr}.tiles div:nth-child(3){border-left:0}.tiles div:nth-child(n+3){border-top:1px solid var(--grid)}}
+.bars{display:grid;gap:18px;margin-top:12px}
+.bars .step{font-size:14px;color:var(--ink2);margin-bottom:4px}
+.bar{display:grid;grid-template-columns:120px 1fr;gap:10px;align-items:center;font-size:14px;padding:3px 0;border-radius:4px}
+.bar span:first-child{color:var(--ink2)}
+.track{display:flex;align-items:center;gap:8px;min-width:0}
+.track i{display:block;height:18px;border-radius:0 4px 4px 0;min-width:2px}
+.track b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.plan{font-size:18px;max-width:64ch;margin-top:14px}
+@media (max-width:760px){.bar{grid-template-columns:92px 1fr}}
+</style>
+</head>
+<body>
+<main>
+<p class="small"><a href="https://github.com/maryz222">Mary Zou</a> · <a href="https://github.com/maryz222/data-analytics-portfolio/tree/main/ecommerce-funnel">Method, SQL and limitations</a></p>
+<h1>First-time buyers leave at checkout, and the cart data can't be trusted yet</h1>
+<p class="sub">I followed 360,000 visits to the Google Merchandise Store through to purchase. The cart step looks like the biggest loss, but product pages never record a cart add. The checkout steps are recorded consistently, and there the loss is concentrated among first-time visitors.</p>
+
+<h2>Recommendations for the store team</h2>
+<ol class="recs" id="recs"></ol>
+<p class="small" style="margin-top:12px">Figures cover November 16, 2020 to January 31, 2021, after cart tracking resumed. First-time and returning visitors differ in intent, so the gap shows where to test, not how much a fix would gain.</p>
+
+<h2>Explore checkout</h2>
+<div class="controls">
+  <label>Period<select id="period"><option value="2020-11-16">From November 16</option><option value="2020-12-28">January only</option><option value="2020-10-26">All data, from November 1</option></select></label>
+  <label>Visitor<select id="visitor"><option value="">All visitors</option><option value="new">First-time</option><option value="returning">Returning</option></select></label>
+  <label>Device<select id="device"><option value="">All devices</option><option value="desktop">Desktop</option><option value="mobile">Mobile</option><option value="tablet">Tablet</option></select></label>
+  <label>First traffic source<select id="source"><option value="">All sources</option></select></label>
+</div>
+<div class="tiles" id="tiles" aria-live="polite"></div>
+<div class="panel"><div class="controls" style="margin:0 0 6px;justify-content:space-between"><h3>Share of started checkouts reaching each step</h3><label>Compare by<select id="by"><option value="visitor">Visitor</option><option value="device">Device</option><option value="source">First traffic source</option></select></label></div><div class="bars" id="bars"></div><details><summary>Show as a table</summary><div class="scroll" id="t1"></div></details></div>
+<div class="panel"><h3>Sessions with a recorded cart add, by week</h3><p class="small">Across all visitors, the overall rate falls in January. Sessions that saw a list page barely change. The drop comes from more visits to product pages, where cart adds are not recorded.</p><div class="legend" id="l1"></div><div class="chart" id="weekly"></div><details><summary>Show as a table</summary><div class="scroll" id="t2"></div></details></div>
+
+<h2>Plan the test</h2>
+<p class="sub">Uses the visitors selected above. Randomize by visitor, half to each version, and judge it on orders per started checkout.</p>
+<div class="controls">
+  <label>Smallest gain worth finding<select id="lift"><option value="3">+3 points</option><option value="5" selected>+5 points</option><option value="8">+8 points</option><option value="10">+10 points</option></select></label>
+</div>
+<p class="plan" id="plan" aria-live="polite"></p>
+<p class="small">Two-sided test, 5% significance, 80% power. It treats each checkout as a separate visitor, so allow slightly longer.</p>
+
+<p class="small" style="margin-top:32px">Source: Google's public GA4 sample for the Google Merchandise Store. Google obscured parts of the data, so treat dollar amounts as illustrative. Visitors are browsers, not people: someone who clears cookies counts as first-time again.</p>
+</main>
+<script>
+const $=id=>document.getElementById(id), NS="http://www.w3.org/2000/svg";
+const COL=["var(--model)","var(--ercot)","var(--base)","#1baf7a","#8f6fd6"];
+const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!=null)n.textContent=text;if(cls)n.className=cls;return n};
+const sv=(tag,at,text)=>{const n=document.createElementNS(NS,tag);for(const k in at)n.setAttribute(k,at[k]);if(text!=null)n.textContent=text;return n};
+const pct=v=>v==null?"–":v.toFixed(1)+"%", num=v=>Math.round(v).toLocaleString("en-US"), usd=v=>"$"+num(v);
+function legend(box,series,band){
+  box.replaceChildren();
+  if(band){const s=el("span"),i=el("i",null,"fill");i.style.background="var(--band)";s.append(i,band);box.append(s)}
+  for(const s of series){const n=el("span"),i=el("i");i.style.borderColor=s.color;n.append(i,s.name);box.append(n)}
+}
+function table(box,heads,rows){
+  const t=el("table"),h=el("tr");heads.forEach(x=>h.append(el("th",x)));const top=el("thead");top.append(h);
+  const b=el("tbody");rows.forEach(r=>{const tr=el("tr");r.forEach(c=>tr.append(el("td",c)));b.append(tr)});t.append(top,b);box.replaceChildren(t);
+}
+// One line chart for everything: crosshair, one tooltip for all series, arrow keys when focused.
+function lines(box,{labels,ticks,series,band,fmt,axis,zero,desc}){
+  const draw=()=>{
+    const W=Math.max(box.clientWidth,260),H=250,L=46,R=12,T=10,B=28,n=labels.length;
+    const all=[...series.flatMap(s=>s.values),...(band?[...band.lo,...band.hi]:[])].filter(v=>v!=null);
+    if(!all.length){box.replaceChildren(el("p","No scored days match this choice.","small"));return}
+    let lo=zero?0:Math.min(...all),hi=Math.max(...all);
+    const step=[.5,1,2,5,10,20].find(s=>(hi-lo)/s<=5)||50;lo=Math.floor(lo/step)*step;hi=Math.ceil(hi/step)*step;if(hi===lo)hi+=step;
+    const X=i=>n<2?(L+W-R)/2:L+i/(n-1)*(W-L-R),Y=v=>T+(hi-v)/(hi-lo)*(H-T-B);
+    const s=sv("svg",{viewBox:`0 0 ${W} ${H}`,height:H,role:"img",tabindex:0,"aria-label":desc+" Use the arrow keys to read values."});
+    for(let v=lo;v<=hi+1e-9;v+=step){s.append(sv("line",{x1:L,x2:W-R,y1:Y(v),y2:Y(v),stroke:v===lo?"var(--axis)":"var(--grid)"}),sv("text",{x:L-8,y:Y(v)+4,"text-anchor":"end"},axis(v)))}
+    let last=-99;ticks.forEach(([i,t])=>{if(X(i)-last<72||(i<n-1&&X(n-1)-X(i)<56&&ticks.at(-1)[0]===n-1))return;last=X(i);s.append(sv("text",{x:X(i),y:H-8,"text-anchor":i===0?"start":X(i)>W-40?"end":"middle"},t))});
+    if(band&&n>1)s.append(sv("polygon",{fill:"var(--band)",points:[...band.hi.map((v,i)=>[X(i),Y(v)]),...band.lo.map((v,i)=>[X(i),Y(v)]).reverse()].map(p=>p.join()).join(" ")}));
+    for(const q of series){let d="",pen=false;q.values.forEach((v,i)=>{if(v==null){pen=false;return}d+=(pen?"L":"M")+X(i).toFixed(1)+" "+Y(v).toFixed(1);pen=true;
+        if(q.values[i-1]==null&&q.values[i+1]==null)s.append(sv("circle",{cx:X(i),cy:Y(v),r:4,fill:q.color}))});
+      s.append(sv("path",{d,fill:"none",stroke:q.color,"stroke-width":2,"stroke-linejoin":"round","stroke-linecap":"round"}))}
+    const hair=sv("line",{y1:T,y2:H-B,stroke:"var(--ink2)",visibility:"hidden"});s.append(hair);
+    const tip=el("div",null,"tip");tip.hidden=true;box.replaceChildren(s,tip);let at=0;
+    const show=i=>{at=Math.max(0,Math.min(n-1,i));hair.setAttribute("x1",X(at));hair.setAttribute("x2",X(at));hair.setAttribute("visibility","visible");
+      tip.replaceChildren(el("div",labels[at]));
+      for(const q of series){const r=el("div"),k=el("i");k.style.borderColor=q.color;r.append(k,el("b",fmt(q.values[at]))," "+q.name);tip.append(r)}
+      if(band){const r=el("div");r.append(el("b",`${band.lo[at].toFixed(1)}–${band.hi[at].toFixed(1)} GW`)," "+band.name);tip.append(r)}
+      tip.hidden=false;const w=tip.offsetWidth,x=X(at);tip.style.left=Math.max(0,Math.min(box.clientWidth-w,x+14+w>box.clientWidth?x-w-14:x+14))+"px"};
+    const hide=()=>{tip.hidden=true;hair.setAttribute("visibility","hidden")};
+    const move=e=>{const r=s.getBoundingClientRect();show(Math.round(((e.clientX-r.left)-L)/(W-L-R)*(n-1)))};
+    s.addEventListener("pointermove",move);s.addEventListener("pointerdown",move);s.addEventListener("pointerleave",hide);s.addEventListener("focus",()=>s.matches(":focus-visible")&&show(at));s.addEventListener("blur",hide);
+    s.addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();show(at+(e.key==="ArrowRight"?1:-1))}});
+  };
+  box._draw=draw;draw();
+}
+let width=innerWidth;addEventListener("resize",()=>{if(innerWidth!==width){width=innerWidth;document.querySelectorAll(".chart").forEach(b=>b._draw&&b._draw())}});
+
+
+const NAMES={new:"First-time",returning:"Returning",desktop:"Desktop",mobile:"Mobile",tablet:"Tablet"}, KEYS=["sessions","viewed","viewed_and_carted","viewed_list","viewed_list_and_carted","checkouts","reached_payment","orders","revenue"];
+const name=v=>NAMES[v]||v, CLEAN="2020-11-16";
+let D=[];
+const sum=rows=>{const o=Object.fromEntries(KEYS.map(k=>[k,0]));for(const r of rows)for(const k of KEYS)o[k]+=r[k];return o};
+const rate=(a,b)=>b?100*a/b:null;
+const pick=skip=>D.filter(r=>r.week_start>=$("period").value&&["visitor","device","source"].every(k=>k===skip||!$(k).value||r[k]===$(k).value));
+const size=(p,l)=>{const q=p+l;return q<1?Math.ceil((1.96+.8416)**2*(p*(1-p)+q*(1-q))/l**2):null};
+const weeks=rows=>new Set(rows.map(r=>r.week_start)).size;
+function recs(P,O){
+  const A=D.filter(r=>r.week_start>=CLEAN),n=sum(A.filter(r=>r.visitor==="new")),o=sum(A.filter(r=>r.visitor==="returning")),m=sum(A.filter(r=>r.device==="mobile")),d=sum(A.filter(r=>r.device==="desktop"));
+  const prod=P.find(r=>r.page_type==="product page"),orders=O.reduce((s,r)=>s+ +r.orders,0),lost=O.reduce((s,r)=>s+ +r.orders_without_cart_event,0),first=O.reduce((s,r)=>s+ +r.first_visit_orders_without_cart_event,0);
+  const p=n.orders/n.checkouts,need=2*size(p,.05),wk=need/(n.checkouts/weeks(A)),gain=.05*n.checkouts,aov=n.revenue/n.orders;
+  const items=[
+   ["0 cart adds",`recorded in ${num(+prod.product_view_events)} views of ${prod.pages} product pages`,"Fix cart tracking on product pages first",`${num(lost)} of ${num(orders)} orders (${(100*lost/orders).toFixed(0)}%) came from a session with no recorded cart add. Some shoppers may have filled the cart on an earlier visit, but ${num(first)} of these were first visits. Until this is fixed, the view-to-cart rate will understate real shoppers and move with the mix of pages visited. Do not redesign product pages because of it.`],
+   [`${rate(n.reached_payment,n.checkouts).toFixed(0)}% vs. ${rate(o.reached_payment,o.checkouts).toFixed(0)}%`,"of started checkouts reach payment, first-time vs. returning visitors","Test a simpler checkout for first-time visitors",`Start with showing the full cost and delivery date before asking for details. Finding a 5-point gain in orders would take about ${num(need)} checkouts, or ${Math.ceil(wk)} weeks. At this volume, that gain is worth about ${num(gain)} orders and ${usd(Math.round(gain*aov/1000)*1000)} over ${weeks(A)} weeks.`],
+   [`${rate(m.orders,m.checkouts).toFixed(0)}% vs. ${rate(d.orders,d.checkouts).toFixed(0)}%`,"of started checkouts become orders, mobile vs. desktop","Do not fund a mobile-only redesign","Mobile shoppers finish checkout slightly more often than desktop shoppers. Spend the effort on first-time visitors on every device."]];
+  $("recs").replaceChildren(...items.map(([v,s,h,t])=>{const li=el("li"),a=el("div",v,"num");a.append(el("small",s));const c=el("div");c.append(el("h3",h),el("p",t));li.append(a,c);return li}));
+}
+function render(){
+  const rows=pick(),T=sum(rows),by=$("by").value;
+  $("tiles").replaceChildren(...[[num(T.sessions),"Sessions"],[num(T.checkouts),"Checkouts started"],[pct(rate(T.orders,T.checkouts)),"Checkouts that became orders"],[usd(T.revenue),"Revenue from those orders"]].map(([v,t])=>{const x=el("div");x.append(el("b",v),el("span",t));return x}));
+  const order={visitor:["new","returning"],device:["desktop","mobile","tablet"],source:[...$("source").options].slice(1).map(o=>o.value)}[by];
+  const groups=order.map((v,i)=>({v,i,t:sum(rows.filter(r=>r[by]===v))})).filter(g=>g.t.checkouts>0);
+  $("bars").replaceChildren(...[["Reached payment","reached_payment"],["Placed an order","orders"]].map(([label,k])=>{const box=el("div");box.append(el("div",label,"step"));
+    for(const g of groups){const r=rate(g.t[k],g.t.checkouts),row=el("div",null,"bar"),tr=el("span",null,"track"),bar=el("i");bar.style.width=`calc((100% - 64px)*${r/100})`;bar.style.background=COL[by==="source"?0:g.i];tr.append(bar,el("b",pct(r)));row.append(el("span",name(g.v)),tr);row.title=`${num(g.t[k])} of ${num(g.t.checkouts)} checkouts`;box.append(row)}return box}));
+  if(!groups.length)$("bars").replaceChildren(el("p","No checkouts match this choice.","small"));
+  table($("t1"),["Group","Checkouts","Reached payment","Orders","Order rate"],groups.map(g=>[name(g.v),num(g.t.checkouts),num(g.t.reached_payment),num(g.t.orders),pct(rate(g.t.orders,g.t.checkouts))]));
+  const W=[...new Set(D.filter(r=>r.week_start>=$("period").value).map(r=>r.week_start))].sort(),w=W.map(x=>sum(rows.filter(r=>r.week_start===x)));
+  const lab=x=>new Date(x+"T12:00Z").toLocaleDateString("en-US",{month:"short",day:"numeric",timeZone:"UTC"});
+  const S=[{name:"Saw a list page",color:COL[0],values:w.map(t=>rate(t.viewed_list_and_carted,t.viewed_list))},{name:"All sessions that viewed products",color:COL[1],values:w.map(t=>rate(t.viewed_and_carted,t.viewed))}];
+  legend($("l1"),S);lines($("weekly"),{labels:W.map(x=>"Week of "+lab(x)),ticks:W.map((x,i)=>[i,lab(x)]).filter(([i])=>i%2===0),series:S,fmt:pct,axis:v=>v+"%",zero:true,desc:"Weekly share of sessions with a recorded cart add."});
+  table($("t2"),["Week of","Saw a list page","All product viewers"],W.map((x,i)=>[lab(x),pct(S[0].values[i]),pct(S[1].values[i])]));
+  const l=$("lift").value/100,p=T.orders/T.checkouts,n=T.checkouts?size(p,l):null,per=T.checkouts/weeks(rows);
+  if(T.checkouts<100)$("plan").textContent="Too few checkouts match this choice to plan a test.";
+  else{const k=Math.ceil(2*n/per);$("plan").textContent=`Moving the order rate from ${pct(100*p)} to ${pct(100*(p+l))} takes about ${num(n)} checkouts per version. At ${num(per)} a week, that is ${k} week${k===1?"":"s"}.${k>12?" That is too long to be practical: test a bolder change or more visitors.":""}`}
+}
+const csv=t=>{const [h,...r]=t.trim().split(/\r?\n/).map(l=>l.split(","));return r.map(x=>Object.fromEntries(h.map((k,i)=>[k,x[i]])))};
+const get=f=>fetch("../results/"+f).then(r=>{if(!r.ok)throw 0;return r.text()}).then(csv);
+Promise.all(["dashboard_data.csv","product_page_check.csv","orders_without_cart.csv"].map(get)).then(([d,p,o])=>{
+  D=d.map(r=>{for(const k of KEYS)r[k]=+r[k];return r});
+  [...new Set(D.map(r=>r.source))].sort().forEach(s=>{const x=el("option",s);x.value=s;$("source").append(x)});
+  recs(p,o);render();["period","visitor","device","source","by","lift"].forEach(i=>$(i).onchange=render);
+}).catch(()=>{$("recs").textContent="The data could not be loaded."});
+</script>
+</body>
+</html>
