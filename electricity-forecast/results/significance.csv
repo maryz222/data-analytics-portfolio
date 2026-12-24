@@ -1,0 +1,7 @@
+period,model,against,days,mean_gap_mw,t,p
+development,last_week,ercot_forecast,728,3208.3000,13.5073,0.0000
+development,linear,ercot_forecast,728,1311.1965,9.9564,0.0000
+development,boosted,ercot_forecast,728,287.9973,5.6967,0.0000
+test,last_week,ercot_forecast,1033,3310.1285,16.6624,0.0000
+test,linear,ercot_forecast,1033,1259.5852,15.9238,0.0000
+test,boosted,ercot_forecast,1033,403.8985,11.5566,0.0000

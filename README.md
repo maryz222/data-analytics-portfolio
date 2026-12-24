@@ -4,6 +4,10 @@ I use SQL and Python to analyze customer behavior and business performance, with
 
 ## Projects
 
+### [Texas Electricity Demand Forecast](./electricity-forecast/README.md)
+
+Forecast hourly Texas electricity demand a day ahead and scored it against the grid operator's own forecast. On 1,033 held-out days the model's error was 2.8%, against 2.1% for the operator and 8.1% for a last-week baseline. Showed that testing with actual instead of forecast weather, a common shortcut, would have hidden 78% of that gap.
+
 ### [Generative AI Exposure and Firm Performance](./genai-firm-performance/README.md)
 
 Built a firm-level ChatGPT exposure index for 4,558 U.S. firms from Revelio job histories and Compustat in BigQuery. Showed with an event study that a significant negative difference-in-differences estimate on revenue growth came from trends that began before ChatGPT. Along the way, found and fixed a pipeline bug that had dropped 69% of the workforce data.
