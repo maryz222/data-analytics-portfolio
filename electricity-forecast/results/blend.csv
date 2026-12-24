@@ -1,0 +1,3 @@
+period,model_weight,ercot_mape,blend_mape,days,mean_gap_mw,t,p
+development,0.3500,2.6910,2.4052,728,-127.7660,-6.1450,0.0000
+test,0.3500,2.0842,1.9713,1033,-57.6712,-3.7514,0.0002

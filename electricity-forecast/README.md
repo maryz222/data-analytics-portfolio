@@ -8,6 +8,19 @@ Close, but not level. On 1,033 held-out days (January 27, 2024 to November 30, 2
 
 ![Two charts. Top: average hourly error by month from 2022 to 2026. ERCOT's forecast is below the model in most months, both in the shaded development period and in the held-out test. Bottom: hourly demand for July 19 to 25, 2026. The model and ERCOT both follow the daily cycle closely, but the model falls about 4.5 GW short of the 91 GW peak on July 22.](electricity-forecast.png)
 
+**[Open the interactive dashboard](https://maryz222.github.io/data-analytics-portfolio/electricity-forecast/dashboard/)** for the latest forecast, results by period and type of day, and any single day.
+
+## Recommendations
+
+For a planner or energy buyer who relies on ERCOT's forecast today:
+
+1. **Plan on a blend, not on ERCOT alone.** Weighting ERCOT 65% and this model 35% lowered the held-out error from 2.08% to 1.97% (p < 0.001). The gain is small, about 58 MW per hour, but cheap to get.
+2. **Add backup when the two forecasts disagree.** On the 46 test days with the widest gap, ERCOT missed by more than 4% on 28% of them. When the two agreed closely, it was 5% of 720 days.
+3. **Keep a larger margin on near-freezing days.** ERCOT's error was 4.6% on days at 2°C or below, against 2.1% overall. This rests on 17 days.
+4. **Judge any forecast on forecast weather.** Before buying a forecasting product, ask whether its accuracy was measured with actual weather. Here that shortcut would have hidden 78% of the gap to ERCOT.
+
+The blend weight and the disagreement cutoffs were set on 2022–2023. I added this analysis after the main test was scored, and it assumes both forecasts are in hand when plans are made. Details are in [decision_support.csv](results/decision_support.csv) and [blend.csv](results/blend.csv).
+
 ## Findings
 
 | Held-out test | Hourly error (MAPE) | Error at the peak hour | Average miss | Bias |
@@ -56,6 +69,7 @@ Get a free [EIA key](https://www.eia.gov/opendata/) and put `EIA_API_KEY=...` in
 pip install -r requirements.txt
 python run_backtest.py --final         # downloads the data, writes results/ (about 7 minutes)
 python plot.py                         # draws the chart
+python decision_support.py             # tests the recommendations and builds the dashboard data
 python -m unittest discover tests      # 11 checks, including the lookahead test
 ```
 
@@ -65,4 +79,6 @@ python -m unittest discover tests      # 11 checks, including the lookahead test
 | [forecast/features.py](forecast/features.py) | Model inputs and the 10 a.m. information cutoff |
 | [forecast/models.py](forecast/models.py) | Last-week, linear, boosted and quantile models |
 | [forecast/evaluate.py](forecast/evaluate.py) | Rolling backtest, interval calibration, significance test |
+| [decision_support.py](decision_support.py) | Blend and disagreement tests, dashboard data |
+| [dashboard/](dashboard) | The interactive dashboard, one page with no libraries |
 | [results/](results) | Accuracy, significance, weather comparison and results by type of day |

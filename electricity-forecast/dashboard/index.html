@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Texas electricity demand forecast | Dashboard</title>
+<meta name="description" content="A day-ahead forecast of Texas electricity demand, scored against the grid operator's own.">
+<style>
+:root{color-scheme:light dark;--bg:#fff;--panel:#fff;--soft:#f6f8fa;--ink:#191919;--ink2:#59636e;--grid:#e4e8ec;--axis:#b7bec7;--model:#257de0;--ercot:#f47230;--band:#cfe3fa;--base:#8b949e;--link:#0b5cc0}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--panel:#151b23;--soft:#151b23;--ink:#f0f6fc;--ink2:#9da7b3;--grid:#2a313a;--axis:#4a525c;--model:#338ced;--ercot:#e76624;--band:#1c3a5e;--base:#7d8590;--link:#6cb0ff}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+main{max-width:1080px;margin:0 auto;padding:32px 20px 56px}
+a{color:var(--link)}
+h1{font-size:clamp(26px,4vw,36px);line-height:1.15;letter-spacing:-.02em;margin:6px 0 8px;text-wrap:balance}
+h2{font-size:22px;letter-spacing:-.01em;margin:44px 0 4px}
+h3{font-size:16px;margin:0}
+p{margin:0 0 8px;max-width:72ch}
+.sub{color:var(--ink2)}
+.small{font-size:14px;color:var(--ink2)}
+ol.recs{list-style:none;margin:16px 0 0;padding:0;border-top:1px solid var(--grid)}
+ol.recs li{display:grid;grid-template-columns:190px 1fr;gap:8px 28px;padding:18px 0;border-bottom:1px solid var(--grid)}
+.num{font-size:28px;font-weight:700;letter-spacing:-.02em;line-height:1.15}
+.num small{display:block;font-size:14px;font-weight:400;letter-spacing:0;color:var(--ink2);margin-top:4px;line-height:1.4}
+ol.recs h3{font-size:18px;margin-bottom:4px}
+.panel{border:1px solid var(--grid);border-radius:10px;background:var(--panel);padding:16px;margin-top:16px;min-width:0}
+.two{display:grid;grid-template-columns:3fr 2fr;gap:16px}
+.controls{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:end;margin-top:14px}
+label{font-size:14px;color:var(--ink2);display:grid;gap:4px}
+select,input,button{font:inherit;font-size:15px;color:var(--ink);background:var(--panel);border:1px solid var(--axis);border-radius:6px;padding:7px 10px;min-height:40px}
+button{cursor:pointer}
+button:hover{background:var(--soft)}
+:focus-visible{outline:2px solid var(--model);outline-offset:2px}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);margin-top:16px;border:1px solid var(--grid);border-radius:10px;background:var(--panel)}
+.tiles div{padding:14px 16px;border-left:1px solid var(--grid)}
+.tiles div:first-child{border-left:0}
+.tiles b{display:block;font-size:26px;letter-spacing:-.02em;line-height:1.2}
+.tiles span{font-size:14px;color:var(--ink2)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;color:var(--ink2);margin:6px 0}
+.legend i{display:inline-block;width:18px;height:0;border-top:3px solid;border-radius:2px;margin-right:7px;vertical-align:middle}
+.legend i.fill{height:12px;border:0}
+.chart{position:relative;touch-action:pan-y}
+.chart svg{display:block;width:100%;overflow:visible}
+.chart text{fill:var(--ink2);font-size:13px}
+.tip{position:absolute;top:0;pointer-events:none;background:var(--panel);border:1px solid var(--axis);border-radius:6px;padding:8px 10px;font-size:13px;white-space:nowrap;box-shadow:0 2px 8px #0002;z-index:2}
+.tip div{color:var(--ink2)}
+.tip b{color:var(--ink);font-variant-numeric:tabular-nums}
+.tip i{display:inline-block;width:12px;border-top:3px solid;margin-right:6px;vertical-align:middle}
+.scroll{overflow-x:auto;max-height:340px}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:6px 10px;border-bottom:1px solid var(--grid);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+summary{cursor:pointer;font-size:14px;color:var(--link);padding:8px 0}
+@media (max-width:760px){.two{grid-template-columns:1fr}ol.recs li{grid-template-columns:1fr}.tiles{grid-template-columns:1fr 1fr}.tiles div:nth-child(3){border-left:0}.tiles div:nth-child(n+3){border-top:1px solid var(--grid)}}
+</style>
+</head>
+<body>
+<main>
+<p class="small"><a href="https://github.com/maryz222">Mary Zou</a> · <a href="https://github.com/maryz222/data-analytics-portfolio/tree/main/electricity-forecast">Method, code and limitations</a></p>
+<h1>A second forecast makes the Texas grid operator's forecast better</h1>
+<p class="sub">ERCOT predicts tomorrow's electricity demand every day. My public-data model is less accurate on its own, but it is still useful: combined with ERCOT's forecast it lowers the error, and when the two disagree it warns of a hard day.</p>
+
+<h2>Recommendations for a planner who relies on ERCOT's forecast</h2>
+<ol class="recs" id="recs"></ol>
+<p class="small" style="margin-top:12px">Rules were set on 2022–2023 and measured on held-out days from January 27, 2024 to November 30, 2026. I added this analysis after the main test had been scored. It assumes both forecasts are in hand when plans are made.</p>
+
+<h2>Latest forecast</h2>
+<p class="sub" id="live-note">Loading the latest forecast…</p>
+<div class="panel" id="live-panel" hidden>
+  <div class="legend" id="live-legend"></div><div class="chart" id="live"></div>
+  <details><summary>Scores for past live days</summary><div class="scroll" id="live-table"></div></details>
+</div>
+
+<h2>Explore the backtest</h2>
+<div class="controls">
+  <label>Period<select id="period"><option value="t">Held-out test, 2024–2026</option><option value="d">Development, 2022–2023</option><option value="2024">2024</option><option value="2025">2025</option><option value="2026">2026</option></select></label>
+  <label>Type of day<select id="kind"><option value="">All days</option><option value="hot">Hot (35°C or more)</option><option value="cold">Cold (2°C or less)</option><option value="mild">Mild</option><option value="weekend">Weekends</option><option value="holiday">Holidays</option></select></label>
+</div>
+<div class="tiles" id="tiles" aria-live="polite"></div>
+<div class="two">
+  <div class="panel"><h3>Average hourly error by month</h3><div class="legend" id="l1"></div><div class="chart" id="monthly"></div><details><summary>Show as a table</summary><div class="scroll" id="t1"></div></details></div>
+  <div class="panel"><h3>Average error by hour of day</h3><div class="legend" id="l2"></div><div class="chart" id="hourly"></div><details><summary>Show as a table</summary><div class="scroll" id="t2"></div></details></div>
+</div>
+
+<h2>Look at a single day</h2>
+<div class="controls">
+  <label>Date<input type="date" id="day"></label>
+  <button id="prev">Previous day</button><button id="next">Next day</button>
+  <button id="peak">Highest demand</button><button id="worst">ERCOT's worst day</button>
+</div>
+<div class="panel"><h3 id="day-title"></h3><p class="small" id="day-note"></p><div class="legend" id="l3"></div><div class="chart" id="single"></div><details><summary>Show as a table</summary><div class="scroll" id="t3"></div></details></div>
+
+<p class="small" style="margin-top:32px">Error is the mean absolute percentage error. Days with missing weather or demand data are left out, including January 1–26, 2024. Sources: U.S. Energy Information Administration (demand and ERCOT forecast), Open-Meteo (archived GFS weather forecasts).</p>
+</main>
+<script>
+const $=id=>document.getElementById(id), NS="http://www.w3.org/2000/svg";
+const C={m:"var(--model)",e:"var(--ercot)",w:"var(--base)",a:"var(--ink)"};
+const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!=null)n.textContent=text;if(cls)n.className=cls;return n};
+const sv=(tag,at,text)=>{const n=document.createElementNS(NS,tag);for(const k in at)n.setAttribute(k,at[k]);if(text!=null)n.textContent=text;return n};
+const pct=v=>v==null?"–":v.toFixed(1)+"%", gw=v=>v==null?"–":v.toFixed(1)+" GW";
+const nice=d=>new Date(d+"T12:00Z").toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric",year:"numeric",timeZone:"UTC"});
+const hourName=h=>`${h%12||12} ${h<12?"a.m.":"p.m."}`;
+
+function legend(box,series,band){
+  box.replaceChildren();
+  if(band){const s=el("span"),i=el("i",null,"fill");i.style.background="var(--band)";s.append(i,band);box.append(s)}
+  for(const s of series){const n=el("span"),i=el("i");i.style.borderColor=s.color;n.append(i,s.name);box.append(n)}
+}
+function table(box,heads,rows){
+  const t=el("table"),h=el("tr");heads.forEach(x=>h.append(el("th",x)));const top=el("thead");top.append(h);
+  const b=el("tbody");rows.forEach(r=>{const tr=el("tr");r.forEach(c=>tr.append(el("td",c)));b.append(tr)});t.append(top,b);box.replaceChildren(t);
+}
+// One line chart for everything: crosshair, one tooltip for all series, arrow keys when focused.
+function lines(box,{labels,ticks,series,band,fmt,axis,zero,desc}){
+  const draw=()=>{
+    const W=Math.max(box.clientWidth,260),H=250,L=46,R=12,T=10,B=28,n=labels.length;
+    const all=[...series.flatMap(s=>s.values),...(band?[...band.lo,...band.hi]:[])].filter(v=>v!=null);
+    if(!all.length){box.replaceChildren(el("p","No scored days match this choice.","small"));return}
+    let lo=zero?0:Math.min(...all),hi=Math.max(...all);
+    const step=[.5,1,2,5,10,20].find(s=>(hi-lo)/s<=5)||50;lo=Math.floor(lo/step)*step;hi=Math.ceil(hi/step)*step;if(hi===lo)hi+=step;
+    const X=i=>n<2?(L+W-R)/2:L+i/(n-1)*(W-L-R),Y=v=>T+(hi-v)/(hi-lo)*(H-T-B);
+    const s=sv("svg",{viewBox:`0 0 ${W} ${H}`,height:H,role:"img",tabindex:0,"aria-label":desc+" Use the arrow keys to read values."});
+    for(let v=lo;v<=hi+1e-9;v+=step){s.append(sv("line",{x1:L,x2:W-R,y1:Y(v),y2:Y(v),stroke:v===lo?"var(--axis)":"var(--grid)"}),sv("text",{x:L-8,y:Y(v)+4,"text-anchor":"end"},axis(v)))}
+    let last=-99;ticks.forEach(([i,t])=>{if(X(i)-last<48)return;last=X(i);s.append(sv("text",{x:X(i),y:H-8,"text-anchor":i===0?"start":X(i)>W-40?"end":"middle"},t))});
+    if(band&&n>1)s.append(sv("polygon",{fill:"var(--band)",points:[...band.hi.map((v,i)=>[X(i),Y(v)]),...band.lo.map((v,i)=>[X(i),Y(v)]).reverse()].map(p=>p.join()).join(" ")}));
+    for(const q of series){let d="",pen=false;q.values.forEach((v,i)=>{if(v==null){pen=false;return}d+=(pen?"L":"M")+X(i).toFixed(1)+" "+Y(v).toFixed(1);pen=true;
+        if(q.values[i-1]==null&&q.values[i+1]==null)s.append(sv("circle",{cx:X(i),cy:Y(v),r:4,fill:q.color}))});
+      s.append(sv("path",{d,fill:"none",stroke:q.color,"stroke-width":2,"stroke-linejoin":"round","stroke-linecap":"round"}))}
+    const hair=sv("line",{y1:T,y2:H-B,stroke:"var(--ink2)",visibility:"hidden"});s.append(hair);
+    const tip=el("div",null,"tip");tip.hidden=true;box.replaceChildren(s,tip);let at=0;
+    const show=i=>{at=Math.max(0,Math.min(n-1,i));hair.setAttribute("x1",X(at));hair.setAttribute("x2",X(at));hair.setAttribute("visibility","visible");
+      tip.replaceChildren(el("div",labels[at]));
+      for(const q of series){const r=el("div"),k=el("i");k.style.borderColor=q.color;r.append(k,el("b",fmt(q.values[at]))," "+q.name);tip.append(r)}
+      if(band){const r=el("div");r.append(el("b",`${band.lo[at].toFixed(1)}–${band.hi[at].toFixed(1)} GW`)," "+band.name);tip.append(r)}
+      tip.hidden=false;const w=tip.offsetWidth,x=X(at);tip.style.left=Math.max(0,Math.min(box.clientWidth-w,x+14+w>box.clientWidth?x-w-14:x+14))+"px"};
+    const hide=()=>{tip.hidden=true;hair.setAttribute("visibility","hidden")};
+    const move=e=>{const r=s.getBoundingClientRect();show(Math.round(((e.clientX-r.left)-L)/(W-L-R)*(n-1)))};
+    s.addEventListener("pointermove",move);s.addEventListener("pointerdown",move);s.addEventListener("pointerleave",hide);s.addEventListener("focus",()=>s.matches(":focus-visible")&&show(at));s.addEventListener("blur",hide);
+    s.addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();show(at+(e.key==="ArrowRight"?1:-1))}});
+  };
+  box._draw=draw;draw();
+}
+let width=innerWidth;addEventListener("resize",()=>{if(innerWidth!==width){width=innerWidth;document.querySelectorAll(".chart").forEach(b=>b._draw&&b._draw())}});
+
+let D=[],shown=[];
+const E3=[["m","My model"],["e","ERCOT"],["w","Same hour last week"]];
+function recs(R){
+  const g=k=>R.risk.find(r=>r.period==="test"&&r.disagreement===k),b=R.blend.find(r=>r.period==="test"),hi=g("high"),lo=g("low");
+  const cold=D.filter(d=>d.p==="t"&&d.k.includes("cold")),all=D.filter(d=>d.p==="t"),ce=err(cold,"e"),ae=err(all,"e");
+  const items=[
+    [`${(100*(1-b.blend_mape/b.ercot_mape)).toFixed(0)}% less error`,`${b.blend_mape.toFixed(2)}% vs. ${b.ercot_mape.toFixed(2)}% for ERCOT alone`,"Plan on a blend, not on ERCOT alone",`Use ${100-b.model_weight*100}% ERCOT and ${b.model_weight*100}% this model. The gain is small, about ${Math.abs(b.mean_gap_mw).toFixed(0)} MW per hour on average, but it is statistically clear and costs almost nothing to run.`],
+    [`${(hi.big_miss_share*100).toFixed(0)}% vs. ${(lo.big_miss_share*100).toFixed(0)}%`,"chance ERCOT misses by more than 4% over the day","Add backup when the two forecasts disagree",`On the ${hi.days} held-out days with the widest disagreement, ERCOT had a bad day ${hi.big_miss_days} times. When the two agreed closely, it was ${lo.big_miss_days} times in ${lo.days} days. Treat a wide gap as a signal to line up extra supply the day before.`],
+    [`${(ce/ae).toFixed(1)}× the error`,`${ce.toFixed(1)}% on cold days vs. ${ae.toFixed(1)}% overall, for ERCOT`,"Keep a larger margin on near-freezing days",`Cold is where both forecasts struggle most. This rests on only ${cold.length} scored days at 2°C or below, so treat the direction as firmer than the exact size.`]];
+  $("recs").replaceChildren(...items.map(([n,s,h,t])=>{const li=el("li"),a=el("div",n,"num");a.append(el("small",s));const c=el("div");c.append(el("h3",h),el("p",t));li.append(a,c);return li}));
+}
+const err=(days,k)=>{let s=0,n=0;for(const d of days)for(let i=0;i<d.a.length;i++){s+=Math.abs(d[k][i]-d.a[i])/d.a[i];n++}return n?100*s/n:null};
+function explore(){
+  const p=$("period").value,k=$("kind").value;
+  shown=D.filter(d=>(p.length===1?d.p===p:d.d.startsWith(p))&&(!k||(k==="mild"?!d.k.includes("hot")&&!d.k.includes("cold"):d.k.includes(k))));
+  let inside=0,n=0;for(const d of shown)d.a.forEach((v,i)=>{n++;if(v>=d.lo[i]&&v<=d.hi[i])inside++});
+  $("tiles").replaceChildren(...[[pct(err(shown,"m")),"My model's error"],[pct(err(shown,"e")),"ERCOT's error"],[n?(100*inside/n).toFixed(0)+"%":"–","Hours inside my 80% interval"],[shown.length.toLocaleString(),"Days scored"]].map(([v,t])=>{const x=el("div");x.append(el("b",v),el("span",t));return x}));
+  const months=[];if(D.length){const span=D.filter(d=>p.length===1?d.p===p:d.d.startsWith(p));for(const d of span){const m=d.d.slice(0,7);if(months.at(-1)!==m)months.push(m)}}
+  const by=Object.fromEntries(months.map(m=>[m,[]]));shown.forEach(d=>by[d.d.slice(0,7)].push(d));
+  const name=m=>new Date(m+"-15T00:00Z").toLocaleDateString("en-US",{month:"short",year:"numeric",timeZone:"UTC"});
+  const S=E3.slice(0,2).map(([key,nm])=>({name:nm,color:C[key],values:months.map(m=>!k&&by[m].length<15?null:err(by[m],key))}));
+  legend($("l1"),S);lines($("monthly"),{labels:months.map(m=>`${name(m)}, ${by[m].length} day${by[m].length===1?"":"s"}`),ticks:months.map((m,i)=>[i,name(m)]).filter(([i])=>months.length<=13?i%3===0:months[i].endsWith("-01")||i===0).map(([i,t])=>[i,months.length<=13?t.slice(0,3):months[i].slice(0,4)]),series:S,fmt:pct,axis:v=>v+"%",zero:true,desc:"Average hourly error by month for my model and ERCOT."});
+  table($("t1"),["Month","Days","My model","ERCOT","Last week"],months.map(m=>[name(m),by[m].length,...E3.map(([q])=>pct(err(by[m],q)))]));
+  const hr=key=>{const s=Array(24).fill(0),c=Array(24).fill(0);for(const d of shown)d.h.forEach((h,i)=>{s[h]+=Math.abs(d[key][i]-d.a[i])/d.a[i];c[h]++});return s.map((v,h)=>c[h]?100*v/c[h]:null)};
+  const Hs=E3.slice(0,2).map(([key,nm])=>({name:nm,color:C[key],values:hr(key)}));
+  legend($("l2"),Hs);lines($("hourly"),{labels:[...Array(24).keys()].map(hourName),ticks:[0,6,12,18].map(h=>[h,hourName(h)]),series:Hs,fmt:pct,axis:v=>v+"%",zero:true,desc:"Average error by hour of day for my model and ERCOT."});
+  table($("t2"),["Hour starting","My model","ERCOT"],[...Array(24).keys()].map(h=>[hourName(h),pct(Hs[0].values[h]),pct(Hs[1].values[h])]));
+}
+let cur=0;
+function day(i){
+  cur=Math.max(0,Math.min(D.length-1,i));const d=D[cur],G=a=>a.map(v=>v/100);$("day").value=d.d;$("prev").disabled=cur===0;$("next").disabled=cur===D.length-1;
+  $("day-title").textContent=nice(d.d);
+  $("day-note").textContent=`My model missed by ${pct(err([d],"m"))}, ERCOT by ${pct(err([d],"e"))}. The two forecasts differed by ${d.g}%: ${d.r} disagreement.`+(d.d==="2024-07-08"?" Hurricane Beryl hit Texas this morning and cut power to millions of customers, which neither forecast saw coming.":"");
+  const S=[["a","Actual demand"],["m","My model"],["e","ERCOT"]].map(([k,n])=>({name:n,color:C[k],values:G(d[k])}));
+  legend($("l3"),S,"My 80% interval");
+  lines($("single"),{labels:d.h.map(hourName),ticks:d.h.map((h,j)=>[j,hourName(h)]).filter(([j])=>d.h[j]%6===0),series:S,band:{lo:G(d.lo),hi:G(d.hi),name:"80% interval"},fmt:gw,axis:v=>v+" GW",desc:`Hourly demand on ${nice(d.d)}.`});
+  table($("t3"),["Hour starting","Actual","My model","ERCOT","Interval"],d.h.map((h,j)=>[hourName(h),gw(d.a[j]/100),gw(d.m[j]/100),gw(d.e[j]/100),`${(d.lo[j]/100).toFixed(1)}–${(d.hi[j]/100).toFixed(1)}`]));
+}
+const csv=t=>{const [h,...r]=t.trim().split(/\r?\n/).map(l=>l.split(","));return r.map(x=>Object.fromEntries(h.map((k,i)=>[k,x[i]])))};
+async function live(){
+  const get=async f=>{for(const base of ["https://raw.githubusercontent.com/maryz222/data-analytics-portfolio/main/electricity-forecast/live/","../live/"]){try{const r=await fetch(base+f,{cache:"no-cache"});if(r.ok)return csv(await r.text())}catch{}}throw 0};
+  try{
+    const f=await get("forecasts.csv"),last=f.at(-1).delivery_day,x=f.filter(r=>r.delivery_day===last),G=k=>x.map(r=>r[k]/1000);
+    const t=r=>new Date(r.hour_utc.replace(" ","T")),H=x.map(r=>+t(r).toLocaleString("en-US",{hour:"numeric",hourCycle:"h23",timeZone:"America/Chicago"}));
+    const top=G("boosted").indexOf(Math.max(...G("boosted")));
+    const when=new Date(x[0].issued_at_utc).toLocaleString("en-US",{month:"long",day:"numeric",hour:"numeric",minute:"2-digit",timeZone:"America/Chicago"});
+    $("live-note").textContent=`${nice(last)}: demand should peak near ${G("boosted")[top].toFixed(1)} GW in the hour starting ${hourName(H[top])} Issued ${when} Central. Forecasts are never revised.`;
+    $("live-panel").hidden=false;
+    const S=[{name:"My model",color:C.m,values:G("boosted")},{name:"Same hour last week",color:C.w,values:G("last_week")}];
+    legend($("live-legend"),S,"80% interval");
+    lines($("live"),{labels:H.map(hourName),ticks:H.map((h,j)=>[j,hourName(h)]).filter(([j])=>H[j]%6===0),series:S,band:{lo:G("q10"),hi:G("q90"),name:"80% interval"},fmt:gw,axis:v=>v+" GW",desc:`Forecast demand for ${nice(last)}.`});
+    const s=await get("scoreboard.csv").catch(()=>[]);
+    if(s.length)table($("live-table"),["Day","My model","ERCOT","Hours inside interval"],s.reverse().map(r=>[r.delivery_day,pct(+r.model_mape),pct(+r.ercot_mape),(100*r.inside_80_interval).toFixed(0)+"%"]));
+    else $("live-table").replaceChildren(el("p","No live day has been scored yet. A day is scored once its actual demand is published.","small"));
+  }catch{$("live-note").textContent="The latest forecast could not be loaded. It is in the live folder of the project on GitHub."}
+}
+fetch("data.json").then(r=>r.json()).then(R=>{
+  D=R.days;recs(R);explore();
+  const at=(f)=>{let b=0,v=-1;D.forEach((d,i)=>{const x=d.p==="t"?f(d):-1;if(x>v){v=x;b=i}});return b},peak=at(d=>Math.max(...d.a));
+  $("day").min=D[0].d;$("day").max=D.at(-1).d;day(peak);
+  $("period").onchange=$("kind").onchange=explore;$("prev").onclick=()=>day(cur-1);$("next").onclick=()=>day(cur+1);
+  $("peak").onclick=()=>day(peak);$("worst").onclick=()=>day(at(d=>err([d],"e")));
+  $("day").onchange=e=>{const i=D.findIndex(d=>d.d>=e.target.value);if(e.target.value)day(i<0?D.length-1:i)};
+}).catch(()=>{$("tiles").textContent="The backtest data could not be loaded."});
+live();
+</script>
+</body>
+</html>

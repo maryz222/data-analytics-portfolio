@@ -8,6 +8,15 @@ It survived costs and the parameter search inside the window where it was discov
 
 ![Two charts. Top: growth of $1 in the industry momentum strategy, net of costs, rising steeply through the shaded 1963–1995 discovery window and flattening after 2008. Bottom: rolling 10-year Sharpe ratios for industry momentum and the stock momentum factor track each other closely and both fall from about 1.0 to about 0.2 after 2000.](industry-momentum.png)
 
+## Recommendations
+
+For a research team deciding whether to take this strategy further:
+
+1. **Do not fund it as a standalone strategy on this evidence.** Its net Sharpe ratio since 2000 is 0.21, with a 60% drawdown and no significant alpha.
+2. **Do not count it as diversification from stock momentum.** That one factor explains most of its movement, so holding both mostly adds to the same bet.
+3. **Set a cost limit before any further work.** Since 2000 the average return reaches zero at 42 basis points per dollar traded. If real costs, including shorting, are near that level, stop.
+4. **Discount published backtests.** Here the Sharpe ratio fell 75% after publication. Ask for post-publication results before relying on any published signal.
+
 ## Findings
 
 **The in-sample result is real, not just a product of the search.** Testing 30 variants (formation windows of 1–12 months, with or without skipping the latest month, holding the top and bottom 10–30% of industries) inflates the best Sharpe ratio by chance. With these 30 trials, the expected best Sharpe ratio from pure noise was 0.46. The winner's 0.83 still gives a [deflated Sharpe ratio](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2460551) of 0.97, the probability that its true Sharpe ratio is above zero after the selection.

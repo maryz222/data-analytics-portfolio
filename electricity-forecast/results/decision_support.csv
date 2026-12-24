@@ -1,0 +1,7 @@
+period,disagreement,days,ercot_mape,big_miss_days,big_miss_share
+development,high,73,4.4825,37,0.5068
+development,low,364,2.2222,34,0.0934
+development,medium,291,2.8300,50,0.1718
+test,high,46,3.3101,13,0.2826
+test,low,720,1.8816,35,0.0486
+test,medium,267,2.4186,33,0.1236

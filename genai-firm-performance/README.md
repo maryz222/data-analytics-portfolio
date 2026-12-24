@@ -8,6 +8,15 @@ There is no credible evidence of an effect in 2023–2024. A standard difference
 
 ![Two event-study charts. For both ROA and revenue growth, exposed firms did relatively better in 2019–2021 than in the 2022 base year, and the 2023 and 2024 coefficients sit near zero, with confidence intervals spanning zero except ROA in 2024.](event-study.png)
 
+## Recommendations
+
+For a leader or analyst using numbers like these to judge AI's effect:
+
+1. **Do not cut or expand AI plans because of the headline estimate.** The 3.2-point estimate reflects a slowdown that began before ChatGPT, so it is not evidence of what AI did.
+2. **Ask for the pre-trend before believing a before-and-after claim.** One chart of the years before the change was enough to overturn this result.
+3. **Measure adoption, not exposure.** Exposure shows which jobs could use AI, not which firms did. A company can record who uses which tool and when.
+4. **Stagger the rollout.** Giving teams access at different, ideally random, times creates the comparison group this study lacks.
+
 ## Findings
 
 **The simple estimate points to harm.** I compare firms by their 2021 occupational mix, before ChatGPT existed. With firm and year fixed effects, exposure predicts slower revenue growth after 2022 (−1.32 per unit of exposure, p = 0.02) and lower ROA (−0.40, p = 0.07). Adding industry-by-year fixed effects leaves the estimates almost unchanged but less precise. Read at face value, these numbers would say AI-exposed firms lost ground.
